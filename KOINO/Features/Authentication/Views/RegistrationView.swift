@@ -14,9 +14,9 @@ struct RegistrationView: View {
                     Text("Create your account.")
                         .font(KoinoFont.headlineLarge)
                         .foregroundStyle(KoinoColor.onBackground)
-                    Text("Join your community and stay connected.")
-                        .font(KoinoFont.bodyLarge)
-                        .foregroundStyle(KoinoColor.textSecondary)
+                    Text("Connect with your youth fellowship. Your contact details always stay private.")
+                        .font(KoinoFont.bodyMedium)
+                        .foregroundStyle(KoinoColor.onSurfaceVariant)
                 }
 
                 VStack(spacing: KoinoSpacing.sm) {
