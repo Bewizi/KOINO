@@ -34,4 +34,15 @@ extension View {
         font(KoinoFont.body)
             .foregroundStyle(KoinoColor.textPrimary)
     }
+    
+    func koinoBodyMedium() -> some View {
+        font(KoinoFont.bodyMedium)
+            .foregroundStyle(KoinoColor.onSurfaceVariant)
+    }
+    
+    func koinoTitleMedium() -> some View {
+        font(KoinoFont.titleMedium)
+            .foregroundStyle(KoinoColor.primary)
+    }
+    
 }

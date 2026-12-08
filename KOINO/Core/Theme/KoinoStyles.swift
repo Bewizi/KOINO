@@ -6,7 +6,7 @@ struct KoinoPrimaryButtonStyle: ButtonStyle {
             .font(KoinoFont.bodyEmphasized)
             .foregroundStyle(KoinoColor.onPrimary)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, KoinoSpacing.md)
+            .padding(.vertical, KoinoSpacing.xl)
             .background(KoinoColor.primary)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .opacity(configuration.isPressed ? 0.82 : 1)

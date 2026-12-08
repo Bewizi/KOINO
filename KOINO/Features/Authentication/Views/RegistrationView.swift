@@ -1,0 +1,138 @@
+import PhotosUI
+import SwiftUI
+
+struct RegistrationView: View {
+    @StateObject private var viewModel = RegistrationViewModel()
+    @FocusState private var focusedField: Field?
+
+    private enum Field { case fullName, email, phone, password, confirmation }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: KoinoSpacing.xxl) {
+                VStack(alignment: .leading, spacing: KoinoSpacing.sm) {
+                    Text("Create your account.")
+                        .font(KoinoFont.headlineLarge)
+                        .foregroundStyle(KoinoColor.onBackground)
+                    Text("Join your community and stay connected.")
+                        .font(KoinoFont.bodyLarge)
+                        .foregroundStyle(KoinoColor.textSecondary)
+                }
+
+                VStack(spacing: KoinoSpacing.sm) {
+                    PhotosPicker(selection: .constant(nil as PhotosPickerItem?), matching: .images) {
+                        VStack(spacing: KoinoSpacing.sm) {
+                            Image(systemName: "camera.badge.plus")
+                                .font(.system(size: 32, weight: .medium))
+                            Text("Upload profile photo")
+                                .font(KoinoFont.titleMedium)
+                        }
+                        .foregroundStyle(KoinoColor.primary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 150)
+                        .background(KoinoColor.secondary)
+                        .clipShape(Circle())
+                    }
+                }
+                .frame(maxWidth: .infinity)
+
+                VStack(spacing: KoinoSpacing.lg) {
+                    AuthField(title: "Full name") {
+                        TextField("Your full name", text: $viewModel.fullName)
+                            .textContentType(.name)
+                            .focused($focusedField, equals: .fullName)
+                    }
+
+                    AuthField(title: "Email address") {
+                        TextField("you@example.com", text: $viewModel.email)
+                            .textInputAutocapitalization(.never)
+                            .keyboardType(.emailAddress)
+                            .textContentType(.emailAddress)
+                            .focused($focusedField, equals: .email)
+                    }
+
+                    AuthField(title: "Phone number (Private)") {
+                        TextField("Your phone number", text: $viewModel.phoneNumber)
+                            .keyboardType(.phonePad)
+                            .textContentType(.telephoneNumber)
+                            .focused($focusedField, equals: .phone)
+                    }
+
+                    Text("Used only for fellowship verification. Never shown to other members.")
+                        .font(KoinoFont.bodyMedium)
+                        .foregroundStyle(KoinoColor.textSecondary)
+
+                    passwordField(title: "Password", text: $viewModel.password, isVisible: $viewModel.isPasswordVisible, field: .password)
+                    passwordField(title: "Confirm password", text: $viewModel.confirmPassword, isVisible: $viewModel.isConfirmPasswordVisible, field: .confirmation)
+
+                    if let errorMessage = viewModel.errorMessage {
+                        AuthValidationMessage(message: errorMessage)
+                    }
+
+                    Button {
+                        focusedField = nil
+                        Task { await viewModel.register() }
+                    } label: {
+                        if viewModel.isLoading {
+                            ProgressView().tint(KoinoColor.onPrimary)
+                        } else {
+                            Text("Create Account")
+                        }
+                    }
+                    .buttonStyle(KoinoPrimaryButtonStyle())
+                    .disabled(viewModel.isLoading)
+                }
+
+                HStack {
+                    Spacer()
+                    Text("Already have an account?")
+                        .font(KoinoFont.bodyLarge)
+                        .foregroundStyle(KoinoColor.textSecondary)
+                    NavigationLink("Log In", destination: LoginView())
+                        .font(KoinoFont.titleMedium)
+                        .foregroundStyle(KoinoColor.primary)
+                    Spacer()
+                }
+            }
+            .padding(.horizontal, KoinoSpacing.screenHorizontal)
+            .padding(.vertical, KoinoSpacing.xxl)
+        }
+        .background(KoinoColor.background.ignoresSafeArea())
+        .navigationTitle("Join Koino")
+        .navigationBarTitleDisplayMode(.inline)
+        .scrollDismissesKeyboard(.interactively)
+        .alert("Account created", isPresented: $viewModel.isRegistered) {
+            Button("Continue", role: .cancel) { }
+        } message: {
+            Text("Mock registration successful. Welcome to Koino!")
+        }
+    }
+
+    @ViewBuilder
+    private func passwordField(title: String, text: Binding<String>, isVisible: Binding<Bool>, field: Field) -> some View {
+        AuthField(title: title) {
+            HStack {
+                Group {
+                    if isVisible.wrappedValue {
+                        TextField(title, text: text)
+                    } else {
+                        SecureField(title, text: text)
+                    }
+                }
+                .textContentType(.newPassword)
+                .focused($focusedField, equals: field)
+
+                Button {
+                    isVisible.wrappedValue.toggle()
+                } label: {
+                    Image(systemName: isVisible.wrappedValue ? "eye.slash" : "eye")
+                        .foregroundStyle(KoinoColor.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    RegistrationView()
+}

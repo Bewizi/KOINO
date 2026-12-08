@@ -1,0 +1,123 @@
+import SwiftUI
+
+struct LoginView: View {
+    @StateObject private var viewModel = LoginViewModel()
+    @FocusState private var focusedField: Field?
+
+    private enum Field { case email, password }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: KoinoSpacing.xxl) {
+                AuthHeader(title: "Welcome back!", subtitle: "Sign in to reconnect with your community.")
+
+                VStack(spacing: KoinoSpacing.lg) {
+                    AuthField(title: "Email address") {
+                        TextField("you@example.com", text: $viewModel.email)
+                            .textInputAutocapitalization(.never)
+                            .keyboardType(.emailAddress)
+                            .textContentType(.emailAddress)
+                            .focused($focusedField, equals: .email)
+                    }
+
+                    AuthField(title: "Password") {
+                        HStack {
+                            Group {
+                                if viewModel.isPasswordVisible {
+                                    TextField("Password", text: $viewModel.password)
+                                } else {
+                                    SecureField("Password", text: $viewModel.password)
+                                }
+                            }
+                            .textContentType(.password)
+                            .focused($focusedField, equals: .password)
+
+                            Button {
+                                viewModel.isPasswordVisible.toggle()
+                            } label: {
+                                Image(systemName: viewModel.isPasswordVisible ? "eye.slash" : "eye")
+                                    .foregroundStyle(KoinoColor.onSurfaceVariant)
+                            }
+                            .accessibilityLabel(viewModel.isPasswordVisible ? "Hide password" : "Show password")
+                        }
+                    }
+
+                    HStack {
+                        Spacer()
+                        NavigationLink("Forgot Password?", destination: Text("Password reset coming soon."))
+                            .font(KoinoFont.titleMedium)
+                            .foregroundStyle(KoinoColor.primary)
+                    }
+
+                    if let errorMessage = viewModel.errorMessage {
+                        AuthValidationMessage(message: errorMessage)
+                    }
+
+                    Button {
+                        focusedField = nil
+                        Task { await viewModel.signIn() }
+                    } label: {
+                        if viewModel.isLoading {
+                            ProgressView().tint(KoinoColor.onPrimary)
+                        } else {
+                            Text("Log In")
+                        }
+                    }
+                    .buttonStyle(KoinoPrimaryButtonStyle())
+                    .disabled(viewModel.isLoading)
+                }
+
+                HStack {
+                    Spacer()
+                    Text("Don't have an account?")
+                        .font(KoinoFont.bodyLarge)
+                        .foregroundStyle(KoinoColor.textSecondary)
+                    NavigationLink("Sign Up", destination: RegistrationView())
+                        .font(KoinoFont.titleMedium)
+                        .foregroundStyle(KoinoColor.primary)
+                    Spacer()
+                }
+            }
+            .padding(.horizontal, KoinoSpacing.screenHorizontal)
+            .padding(.vertical, KoinoSpacing.xxl)
+        }
+        .background(KoinoColor.background.ignoresSafeArea())
+        .navigationTitle("Koino")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
+        .alert("Signed in", isPresented: $viewModel.isSignedIn) {
+            Button("Continue", role: .cancel) { }
+        } message: {
+            Text("Mock login successful. Welcome back to Koino!")
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+}
+
+private struct AuthHeader: View {
+    let title: String
+    let subtitle: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: KoinoSpacing.sm) {
+            Image("logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 52, height: 52)
+                .padding(.bottom, KoinoSpacing.xxl)
+
+            Text(title)
+                .font(KoinoFont.headlineLarge)
+                .foregroundStyle(KoinoColor.onBackground)
+
+            Text(subtitle)
+                .font(KoinoFont.bodyLarge)
+                .foregroundStyle(KoinoColor.textSecondary)
+        }
+    }
+}
+
+
+#Preview{
+    LoginView()
+}

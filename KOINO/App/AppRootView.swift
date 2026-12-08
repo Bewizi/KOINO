@@ -11,23 +11,52 @@ struct AppRootView: View {
 private struct AppFoundationView: View {
     var body: some View {
         VStack(spacing: KoinoSpacing.lg) {
-            Image(systemName: "person.3.fill")
+            Image( "logo")
                 .font(.system(size: 42, weight: .semibold))
                 .foregroundStyle(KoinoColor.accent)
-
-            Text("Koino")
-                .koinoTitle()
-
-            Text("App foundation ready")
-                .koinoBody()
-                .foregroundStyle(KoinoColor.textSecondary)
+                .koinoCard()
+                .padding(.bottom, 24)
             
-            Text("Welcome")
+            VStack(spacing: KoinoSpacing.md){
+                Text("Stay connected. Stay together.")
+                    .koinoTitle()
+                    .multilineTextAlignment(.center)
+                
+                Text("A private space for our church youth fellowship to check in on one another, share life, and stay close through the week.")
+                    .koinoBody()
+                    .foregroundStyle(KoinoColor.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineHeight(.loose)
+            }
+            .padding(.bottom, 95)
+            
+            
+            VStack(spacing: KoinoSpacing.md){
+                NavigationLink("Get Started", destination: RegistrationView()        )
+                .navigationBarBackButtonHidden()
+                .buttonStyle(KoinoPrimaryButtonStyle())
+                
+                HStack(alignment: .center){
+                    Text(
+                     "Already part of our fellowship?"
+                    )
+                    .koinoBodyMedium()
+                    NavigationLink{
+                        LoginView()
+                            .navigationBarBackButtonHidden()
+                    }label:{
+                        Text(
+                            "Log in"
+                        )
+                        .koinoTitleMedium()
+                    }
+                }
+            }
+            
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, KoinoSpacing.screenHorizontal)
         .background(KoinoColor.background.ignoresSafeArea())
-        .navigationTitle("Koino")
     }
 }
 

@@ -1,0 +1,46 @@
+import Foundation
+import Combine
+
+@MainActor
+final class LoginViewModel: ObservableObject {
+    @Published var email = ""
+    @Published var password = ""
+    @Published var isPasswordVisible = false
+    @Published private(set) var isLoading = false
+    @Published var errorMessage: String?
+    @Published var isSignedIn = false
+
+    private let authenticationService: MockAuthenticationService
+
+    init(authenticationService: MockAuthenticationService? = nil) {
+        self.authenticationService = authenticationService ?? MockAuthenticationService()
+    }
+
+    var isValid: Bool {
+        email.isValidEmail && !password.isEmpty
+    }
+
+    func signIn() async {
+        errorMessage = nil
+
+        guard email.isValidEmail else {
+            errorMessage = "Enter a valid email address."
+            return
+        }
+
+        guard !password.isEmpty else {
+            errorMessage = "Enter your password."
+            return
+        }
+
+        isLoading = true
+        defer { isLoading = false }
+
+        do {
+            _ = try await authenticationService.login(email: email, password: password)
+            isSignedIn = true
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+}
