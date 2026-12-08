@@ -100,6 +100,7 @@ struct RegistrationView: View {
         .background(KoinoColor.background.ignoresSafeArea())
         .navigationTitle("Join Koino")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
         .scrollDismissesKeyboard(.interactively)
         .alert("Account created", isPresented: $viewModel.isRegistered) {
             Button("Continue", role: .cancel) { }

@@ -84,6 +84,7 @@ struct LoginView: View {
         .background(KoinoColor.background.ignoresSafeArea())
         .navigationTitle("Koino")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
         .alert("Signed in", isPresented: $viewModel.isSignedIn) {
             Button("Continue", role: .cancel) { }
