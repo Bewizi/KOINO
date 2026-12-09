@@ -1,6 +1,11 @@
 import SwiftUI
 
 struct KoinoPrimaryButtonStyle: ButtonStyle {
+    let backgroundColor: Color
+    
+    init(backgroundColor: Color = KoinoColor.primary){
+        self.backgroundColor = backgroundColor
+    }
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(KoinoFont.bodyEmphasized)
@@ -15,6 +20,11 @@ struct KoinoPrimaryButtonStyle: ButtonStyle {
 }
 
 struct KoinoCardModifier: ViewModifier {
+    let backgroundColor: Color
+    
+    init(backgroundColor: Color = KoinoColor.surface){
+        self.backgroundColor = backgroundColor
+    }
     func body(content: Content) -> some View {
         content
             .padding(KoinoSpacing.md)
@@ -29,7 +39,7 @@ struct KoinoCardModifier: ViewModifier {
 }
 
 extension View {
-    func koinoCard() -> some View {
-        modifier(KoinoCardModifier())
+    func koinoCard(backgroundColor: Color = KoinoColor.surface) -> some View {
+        modifier(KoinoCardModifier(backgroundColor: backgroundColor))
     }
 }
