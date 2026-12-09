@@ -6,6 +6,8 @@ struct RegistrationView: View {
     @FocusState private var focusedField: Field?
 
     private enum Field { case fullName, email, phone, password, confirmation }
+    
+    @State private var isOn = true
 
     var body: some View {
         ScrollView {
@@ -22,10 +24,8 @@ struct RegistrationView: View {
                 VStack(spacing: KoinoSpacing.sm) {
                     PhotosPicker(selection: .constant(nil as PhotosPickerItem?), matching: .images) {
                         VStack(spacing: KoinoSpacing.sm) {
-                            Image(systemName: "camera.badge.plus")
+                            Image(systemName: "camera")
                                 .font(.system(size: 32, weight: .medium))
-                            Text("Upload profile photo")
-                                .font(KoinoFont.titleMedium)
                         }
                         .foregroundStyle(KoinoColor.primary)
                         .frame(maxWidth: .infinity)
@@ -33,18 +33,22 @@ struct RegistrationView: View {
                         .background(KoinoColor.secondary)
                         .clipShape(Circle())
                     }
+                    Text("Upload profile photo")
+                        .font(KoinoFont.titleMedium)
+                        .foregroundStyle(KoinoColor.primary)
+                    
                 }
                 .frame(maxWidth: .infinity)
 
-                VStack(spacing: KoinoSpacing.lg) {
+                VStack(alignment: .leading, spacing: KoinoSpacing.lg) {
                     AuthField(title: "Full name") {
-                        TextField("Your full name", text: $viewModel.fullName)
+                        TextField("Hannah Kim", text: $viewModel.fullName)
                             .textContentType(.name)
                             .focused($focusedField, equals: .fullName)
                     }
 
                     AuthField(title: "Email address") {
-                        TextField("you@example.com", text: $viewModel.email)
+                        TextField("hannah.kim@gracefellowship.org", text: $viewModel.email)
                             .textInputAutocapitalization(.never)
                             .keyboardType(.emailAddress)
                             .textContentType(.emailAddress)
@@ -52,7 +56,7 @@ struct RegistrationView: View {
                     }
 
                     AuthField(title: "Phone number (Private)") {
-                        TextField("Your phone number", text: $viewModel.phoneNumber)
+                        TextField("(555) 234-8910", text: $viewModel.phoneNumber)
                             .keyboardType(.phonePad)
                             .textContentType(.telephoneNumber)
                             .focused($focusedField, equals: .phone)
@@ -63,10 +67,28 @@ struct RegistrationView: View {
                         .foregroundStyle(KoinoColor.textSecondary)
 
                     passwordField(title: "Password", text: $viewModel.password, isVisible: $viewModel.isPasswordVisible, field: .password)
-                    passwordField(title: "Confirm password", text: $viewModel.confirmPassword, isVisible: $viewModel.isConfirmPasswordVisible, field: .confirmation)
+                    passwordField(title: "Re-enter your password", text: $viewModel.confirmPassword, isVisible: $viewModel.isConfirmPasswordVisible, field: .confirmation)
 
                     if let errorMessage = viewModel.errorMessage {
                         AuthValidationMessage(message: errorMessage)
+                    }
+                    
+                    HStack( spacing: 4) {
+                        
+                         
+                            Image(systemName: isOn ? "checkmark.square.fill" : "square")
+                                .imageScale(.large)
+                                .onTapGesture(count: 1) {
+                                    isOn.toggle()
+                                }
+                                .foregroundStyle(KoinoColor.primary)
+                        
+                        
+                        
+                        Text("I agree to the \(Text("Community Guidelines").foregroundStyle(KoinoColor.primary)) and \(Text("Privacy Policy").foregroundStyle(KoinoColor.primary)).")
+                            .font(.system(size: 13))
+                            .fontWeight(.regular)
+                            .foregroundStyle(KoinoColor.onSurfaceVariant)
                     }
 
                     Button {
