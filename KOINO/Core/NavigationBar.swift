@@ -41,7 +41,7 @@ struct NavigationBar: View {
                     
                     tabButton(title: "Messages", icon:selectedTab == 2 ? "message.fill" : "message", index: 2)
 
-                    tabButton(title: "Profile", icon: selectedTab == 4 ? "person.fill" : "person", index: 4)
+                    tabButton(title: "Profile", icon: selectedTab == 3 ? "person.fill" : "person", index: 3)
                     
                 }
                 .padding(.top, 8)

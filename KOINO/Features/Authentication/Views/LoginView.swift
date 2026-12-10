@@ -3,6 +3,7 @@ import SwiftUI
 struct LoginView: View {
     @StateObject private var viewModel = LoginViewModel()
     @FocusState private var focusedField: Field?
+    @State private var showsNavigationBar = false
 
     private enum Field { case email, password }
 
@@ -55,13 +56,23 @@ struct LoginView: View {
 
                     Button {
                         focusedField = nil
-                        Task { await viewModel.signIn() }
+                        Task {
+                            await viewModel.signIn()
+                        
+                            if viewModel.isSignedIn{
+                                showsNavigationBar = true
+                            }
+                        
+                        }
                     } label: {
                         if viewModel.isLoading {
                             ProgressView().tint(KoinoColor.onPrimary)
                         } else {
                             Text("Log In")
                         }
+                    }
+                    .navigationDestination(isPresented: $showsNavigationBar){
+                        NavigationBar()
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
                     .disabled(viewModel.isLoading)
