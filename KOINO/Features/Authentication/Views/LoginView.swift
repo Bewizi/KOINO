@@ -73,6 +73,7 @@ struct LoginView: View {
                     }
                     .navigationDestination(isPresented: $showsNavigationBar){
                         NavigationBar()
+                            .navigationBarBackButtonHidden(true)
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
                     .disabled(viewModel.isLoading)

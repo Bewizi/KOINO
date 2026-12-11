@@ -2,14 +2,20 @@ import SwiftUI
 
 struct KoinoPrimaryButtonStyle: ButtonStyle {
     let backgroundColor: Color
+    let foregroundStyle: Color
     
-    init(backgroundColor: Color = KoinoColor.primary){
+    init(
+        backgroundColor: Color = KoinoColor.primary,
+        foregroundStyle: Color = KoinoColor.onPrimary
+    
+    ){
         self.backgroundColor = backgroundColor
+        self.foregroundStyle = foregroundStyle
     }
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(KoinoFont.bodyEmphasized)
-            .foregroundStyle(KoinoColor.onPrimary)
+            .foregroundStyle(foregroundStyle)
             .frame(maxWidth: .infinity)
             .padding(.vertical, KoinoSpacing.xl)
             .background(backgroundColor)
