@@ -10,7 +10,7 @@ import SwiftUI
 struct SplashScreen: View {
     var body: some View {
         VStack{
-            Image( "logo")
+            Image( "Yellow Ball Logo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 200, height: 200, alignment: .center)
