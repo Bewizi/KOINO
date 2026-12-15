@@ -11,10 +11,10 @@ struct WelcomeView: View {
     var body: some View {
         NavigationStack{
             VStack(spacing: KoinoSpacing.lg) {
-                Image( "logo")
-                    .font(.system(size: 42, weight: .semibold))
-                    .foregroundStyle(KoinoColor.accent)
-                    .koinoCard()
+                Image( "GK Logo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 150)
                     .padding(.bottom, 24)
                 
                 VStack(spacing: KoinoSpacing.md){

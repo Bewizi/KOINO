@@ -48,15 +48,7 @@ struct NavigationBar: View {
                 .padding(.bottom, 8)
                 .padding(.horizontal, 20)
                 .frame(height: 91)
-                    .background(
-                        UnevenRoundedRectangle(
-                                topLeadingRadius: 32,
-                                bottomLeadingRadius: 32,
-                                bottomTrailingRadius: 32,
-                                topTrailingRadius: 32
-                            )
-                            .fill(Color.white)
-                    )
+                .background(Color.white)
             }
             
         }

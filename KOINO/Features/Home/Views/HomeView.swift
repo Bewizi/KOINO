@@ -32,6 +32,7 @@ struct HomeView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 24)
+                            .foregroundStyle(KoinoColor.onBackground)
                             
                     }
                     Image("profile")
@@ -125,6 +126,7 @@ struct HomeView: View {
                         HStack{
                             Text("Community Announcement")
                                 .font(KoinoFont.titleLarge)
+                                .foregroundStyle(KoinoColor.onBackground)
                             Spacer()
                             Text("Pinned")
                                 .font(KoinoFont.labelMedium)
@@ -137,9 +139,11 @@ struct HomeView: View {
                                     Circle()
                                         .frame(width: 6)
                                         .background(KoinoColor.success)
+                                        .foregroundStyle(KoinoColor.success)
                                     
                                     Text("New")
                                         .font(KoinoFont.labelSmall)
+                                        .foregroundStyle(KoinoColor.depths)
                                 }
                                 .padding(.horizontal, KoinoSpacing.md)
                                 .padding(.vertical, KoinoSpacing.sm)
@@ -191,6 +195,7 @@ struct HomeView: View {
                         HStack{
                             Text("Upcoming Activities")
                                 .font(KoinoFont.titleLarge)
+                                .foregroundStyle(KoinoColor.onBackground)
                             Spacer()
                             Text("This week")
                                 .font(KoinoFont.labelMedium)
@@ -205,6 +210,7 @@ struct HomeView: View {
                         HStack{
                             Text("Recent Updates")
                                 .font(KoinoFont.titleLarge)
+                                .foregroundStyle(KoinoColor.onBackground)
                         }
                         
                         RecentUpdateRow(updates: recentUpdate)

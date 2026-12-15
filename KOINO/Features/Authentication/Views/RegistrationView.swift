@@ -4,11 +4,11 @@ import SwiftUI
 struct RegistrationView: View {
     @StateObject private var viewModel = RegistrationViewModel()
     @FocusState private var focusedField: Field?
-
+    
     private enum Field { case fullName, email, phone, password, confirmation }
     
-    @State private var isOn = true
-
+    @State private var isOn = false
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: KoinoSpacing.xxl) {
@@ -20,7 +20,7 @@ struct RegistrationView: View {
                         .font(KoinoFont.bodyMedium)
                         .foregroundStyle(KoinoColor.onSurfaceVariant)
                 }
-
+                
                 VStack(spacing: KoinoSpacing.sm) {
                     PhotosPicker(selection: .constant(nil as PhotosPickerItem?), matching: .images) {
                         VStack(spacing: KoinoSpacing.sm) {
@@ -39,58 +39,57 @@ struct RegistrationView: View {
                     
                 }
                 .frame(maxWidth: .infinity)
-
+                
                 VStack(alignment: .leading, spacing: KoinoSpacing.lg) {
                     AuthField(title: "Full name") {
                         TextField("Hannah Kim", text: $viewModel.fullName)
+                            .foregroundStyle(KoinoColor.onBackground)
                             .textContentType(.name)
                             .focused($focusedField, equals: .fullName)
                     }
-
+                    
                     AuthField(title: "Email address") {
                         TextField("hannah.kim@gracefellowship.org", text: $viewModel.email)
+                            .foregroundStyle(KoinoColor.onBackground)
                             .textInputAutocapitalization(.never)
                             .keyboardType(.emailAddress)
                             .textContentType(.emailAddress)
                             .focused($focusedField, equals: .email)
                     }
-
+                    
                     AuthField(title: "Phone number (Private)") {
                         TextField("(555) 234-8910", text: $viewModel.phoneNumber)
+                            .foregroundStyle(KoinoColor.onBackground)
                             .keyboardType(.phonePad)
                             .textContentType(.telephoneNumber)
                             .focused($focusedField, equals: .phone)
                     }
-
+                    
                     Text("Used only for fellowship verification. Never shown to other members.")
                         .font(KoinoFont.bodyMedium)
                         .foregroundStyle(KoinoColor.textSecondary)
-
+                    
                     passwordField(title: "Password", text: $viewModel.password, isVisible: $viewModel.isPasswordVisible, field: .password)
                     passwordField(title: "Re-enter your password", text: $viewModel.confirmPassword, isVisible: $viewModel.isConfirmPasswordVisible, field: .confirmation)
-
+                    
                     if let errorMessage = viewModel.errorMessage {
                         AuthValidationMessage(message: errorMessage)
                     }
                     
                     HStack( spacing: 4) {
-                        
-                         
-                            Image(systemName: isOn ? "checkmark.square.fill" : "square")
-                                .imageScale(.large)
-                                .onTapGesture(count: 1) {
-                                    isOn.toggle()
-                                }
-                                .foregroundStyle(KoinoColor.primary)
-                        
-                        
-                        
+                        Image(systemName: isOn ? "checkmark.square.fill" : "square")
+                            .imageScale(.large)
+                            .onTapGesture(count: 1) {
+                                isOn.toggle()
+                            }
+                            .foregroundStyle(KoinoColor.primary)
+
                         Text("I agree to the \(Text("Community Guidelines").foregroundStyle(KoinoColor.primary)) and \(Text("Privacy Policy").foregroundStyle(KoinoColor.primary)).")
                             .font(.system(size: 13))
                             .fontWeight(.regular)
                             .foregroundStyle(KoinoColor.onSurfaceVariant)
                     }
-
+                    
                     Button {
                         focusedField = nil
                         Task { await viewModel.register() }
@@ -104,7 +103,7 @@ struct RegistrationView: View {
                     .buttonStyle(KoinoPrimaryButtonStyle())
                     .disabled(viewModel.isLoading)
                 }
-
+                
                 HStack {
                     Spacer()
                     Text("Already have an account?")
@@ -130,7 +129,7 @@ struct RegistrationView: View {
             Text("Mock registration successful. Welcome to Koino!")
         }
     }
-
+    
     @ViewBuilder
     private func passwordField(title: String, text: Binding<String>, isVisible: Binding<Bool>, field: Field) -> some View {
         AuthField(title: title) {
@@ -138,13 +137,15 @@ struct RegistrationView: View {
                 Group {
                     if isVisible.wrappedValue {
                         TextField(title, text: text)
+                            .foregroundStyle(KoinoColor.onBackground)
                     } else {
                         SecureField(title, text: text)
+                            .foregroundStyle(KoinoColor.onBackground)
                     }
                 }
                 .textContentType(.newPassword)
                 .focused($focusedField, equals: field)
-
+                
                 Button {
                     isVisible.wrappedValue.toggle()
                 } label: {

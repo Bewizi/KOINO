@@ -15,6 +15,7 @@ struct LoginView: View {
                 VStack(spacing: KoinoSpacing.lg) {
                     AuthField(title: "Email address") {
                         TextField("you@example.com", text: $viewModel.email)
+                            .foregroundStyle(KoinoColor.onBackground)
                             .textInputAutocapitalization(.never)
                             .keyboardType(.emailAddress)
                             .textContentType(.emailAddress)
@@ -26,8 +27,10 @@ struct LoginView: View {
                             Group {
                                 if viewModel.isPasswordVisible {
                                     TextField("Password", text: $viewModel.password)
+                                        .foregroundStyle(KoinoColor.onBackground)
                                 } else {
                                     SecureField("Password", text: $viewModel.password)
+                                        .foregroundStyle(KoinoColor.onBackground)
                                 }
                             }
                             .textContentType(.password)
@@ -113,7 +116,7 @@ private struct AuthHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: KoinoSpacing.sm) {
-            Image("logo")
+            Image("GK Logo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 52, height: 52)

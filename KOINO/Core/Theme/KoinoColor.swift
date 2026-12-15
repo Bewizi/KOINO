@@ -20,6 +20,8 @@ enum KoinoColor {
     static let success = Color(hex: 0x249B68)
     static let successContainer = Color(hex: 0xE6F7EF)
     static let error = Color(hex: 0xBA1A1A)
+    static let depths = Color(hex: 0x005233)
+    
 
     // Compatibility aliases for existing views.
     static let accent = primary

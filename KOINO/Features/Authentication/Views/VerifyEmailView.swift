@@ -57,6 +57,7 @@ struct VerifyEmailView: View {
                                 if editing {
                                     oldValue = enterValue[index]
                                 }})
+                            .foregroundStyle(KoinoColor.onBackground)
                             .keyboardType(.numberPad)
                             .frame(width: 48, height: 48, alignment: .center)
                             .background(
@@ -97,8 +98,13 @@ struct VerifyEmailView: View {
                 
                 HStack{
                     Image(systemName: "checkmark.circle")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20)
+                        .foregroundStyle(KoinoColor.depths)
                     Text("Verification email resent. Check your inbox.")
                         .font(KoinoFont.bodyMedium)
+                        .foregroundStyle(KoinoColor.depths)
                 }
                 .padding(KoinoSpacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
