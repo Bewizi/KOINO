@@ -72,7 +72,7 @@ struct LoginView: View {
                         }
                     }
                     .navigationDestination(isPresented: $showsNavigationBar){
-                        VerifyEmailView(numberOfFields: 6)
+                        NavigationBar()
                             .navigationBarBackButtonHidden(true)
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
