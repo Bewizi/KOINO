@@ -58,7 +58,6 @@ struct MemberCard: View {
                         foregroundStyle: KoinoColor.onSecondary
                     )
                 )
-                .foregroundStyle(KoinoColor.onSecondary)
 
                 Button("Start Conversation") {
                     // Add messaging navigation later
