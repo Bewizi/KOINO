@@ -16,7 +16,12 @@ struct MessagesView: View {
                 .padding(.bottom, KoinoSpacing.lg)
             ScrollView(showsIndicators: false) {
                     ForEach(messages) { message in
-                        MessageCard(message: message)
+                        NavigationLink{
+                            ConversationView(contactName: message.name)
+                        }label: {
+                            MessageCard(message: message)
+                        }
+                        
                     }
             }
         }
