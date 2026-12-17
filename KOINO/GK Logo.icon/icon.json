@@ -1,21 +1,18 @@
 {
   "fill" : {
-    "solid" : "display-p3:0.29419,0.29419,0.87061,1.00000"
+    "automatic-gradient" : "display-p3:0.29395,0.29272,0.90625,1.00000"
   },
   "groups" : [
     {
       "layers" : [
         {
-          "fill" : "none",
-          "glass" : true,
-          "hidden" : false,
-          "image-name" : "Background+Shadow.png",
-          "name" : "Background+Shadow",
+          "image-name" : "Yellow Ball Logo.png",
+          "name" : "Yellow Ball Logo",
           "position" : {
-            "scale" : 3,
+            "scale" : 1,
             "translation-in-points" : [
               0,
-              0
+              -120
             ]
           }
         }

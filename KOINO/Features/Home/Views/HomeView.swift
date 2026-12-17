@@ -21,20 +21,25 @@ struct HomeView: View {
                 }
                 Spacer()
                 HStack{
-                    ZStack{
-                        Circle()
-                            .fill(KoinoColor.onPrimary)
-                            .stroke(KoinoColor.outlineVariant, lineWidth: 1)
-                            .frame(width: 50)
-                            .foregroundStyle(KoinoColor.onPrimary)
-                        
-                        Image(systemName: "bell.badge")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 24)
-                            .foregroundStyle(KoinoColor.onBackground)
+                    NavigationLink{
+                        NotificationView()
+                    }label: {
+                        ZStack{
+                            Circle()
+                                .fill(KoinoColor.onPrimary)
+                                .stroke(KoinoColor.outlineVariant, lineWidth: 1)
+                                .frame(width: 50)
+                                .foregroundStyle(KoinoColor.onPrimary)
                             
+                            Image(systemName: "bell.badge")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 24)
+                                .foregroundStyle(KoinoColor.onBackground)
+                                
+                        }
                     }
+                   
                     Image("profile")
                         .resizable()
                         .scaledToFit()

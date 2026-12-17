@@ -51,6 +51,7 @@ struct MessageCard: View {
                     Text(message.message)
                         .font(KoinoFont.bodyMedium)
                         .foregroundStyle(KoinoColor.onBackground)
+                        .multilineTextAlignment(.leading)
 
                     
                 }

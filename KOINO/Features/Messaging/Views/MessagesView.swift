@@ -51,6 +51,7 @@ struct MessagesView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24)
+                    .foregroundStyle(KoinoColor.onBackground)
             }
         }
     }
