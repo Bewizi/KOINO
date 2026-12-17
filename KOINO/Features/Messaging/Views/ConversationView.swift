@@ -10,10 +10,13 @@ import SwiftUI
 struct ConversationView: View {
     @State private var messageText = ""
     @State private var conversationMessages = chatMessages
+    @State private var showingReportBlock = false
     let contactName: String
     var body: some View {
         VStack{
-            ConversationHeader(contactName: contactName)
+            ConversationHeader(contactName: contactName) {
+                showingReportBlock = true
+            }
                 .frame(maxWidth: .infinity)
                 .koinoCard()
             
@@ -41,6 +44,9 @@ struct ConversationView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .navigationBarBackButtonHidden(true)
         .background(KoinoColor.background.ignoresSafeArea())
+        .navigationDestination(isPresented: $showingReportBlock) {
+            ReportBlockView(memberName: contactName)
+        }
     }
     
     private func sendMessage() {

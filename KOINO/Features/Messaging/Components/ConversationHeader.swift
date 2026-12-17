@@ -10,6 +10,7 @@ import SwiftUI
 struct ConversationHeader: View {
     @Environment(\.dismiss) var dismiss
     let contactName: String
+    var onReport: () -> Void = {}
     var body: some View {
         HStack{
             HStack(spacing: KoinoSpacing.md){
@@ -63,11 +64,14 @@ struct ConversationHeader: View {
             }
             Spacer()
             
-            Image(systemName: "exclamationmark.circle")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 24)
-                .foregroundStyle(KoinoColor.onBackground)
+            Button(action: onReport) {
+                Image(systemName: "exclamationmark.circle")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24)
+                    .foregroundStyle(KoinoColor.onBackground)
+            }
+            .accessibilityLabel("Report or block \(contactName)")
             
             
         }

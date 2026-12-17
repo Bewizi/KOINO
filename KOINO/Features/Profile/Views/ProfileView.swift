@@ -83,27 +83,6 @@ struct ProfileView: View {
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(KoinoColor.outlineVariant)
                 }
-                
-                
-                VStack(spacing: 0) {
-                    ForEach(memberActions) { item in
-                        Button {
-                            //                        handleTap(item)
-                        } label: {
-                            ProfileMenuRow(item: item)
-                        }
-                        
-                        if item.id != memberActions.last?.id {
-                            Divider()
-                        }
-                    }
-                }
-                .background(KoinoColor.surface)
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(KoinoColor.outlineVariant)
-                }
             }
             
         }

@@ -46,20 +46,6 @@ let accountItems = [
         color: KoinoColor.error
     )
 ]
-
-
-let memberActions = [
-    ProfileMenuItem(
-        title: "Report Member",
-        icon: "flag",
-        color: KoinoColor.onSurfaceVariant
-    ),
-    ProfileMenuItem(
-        title: "Block Member",
-        icon: "nosign",
-        color: KoinoColor.error
-    )
-]
 struct ProfileMenuRow: View {
     let item: ProfileMenuItem
     var body: some View {
