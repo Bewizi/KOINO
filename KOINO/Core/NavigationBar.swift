@@ -10,48 +10,60 @@ import SwiftUI
 struct NavigationBar: View {
     @State private var selectedTab = 0
     var body: some View {
-        NavigationStack{
-            VStack(spacing: 0) {
-                
-                // Content
+        VStack(spacing: 0) {
+            
+            // Only the screen content belongs inside NavigationStack
+            NavigationStack {
                 Group {
                     switch selectedTab {
                     case 0:
                         HomeView()
-                        
                     case 1:
                         MembersView()
-                        
                     case 2:
                         MessagesView()
-                        
                     case 3:
                         ProfileView()
-                        
                     default:
                         HomeView()
                     }
                 }
-                
-                // Custom Tab Bar
-                HStack(alignment: .bottom) {
-                    tabButton(title: "Home", icon: selectedTab == 0 ? "house.fill" : "house", index: 0)
-                    
-                    tabButton(title: "Members", icon: selectedTab == 1 ? "person.2.fill" : "person.2", index: 1)
-                    
-                    tabButton(title: "Messages", icon:selectedTab == 2 ? "message.fill" : "message", index: 2)
-
-                    tabButton(title: "Profile", icon: selectedTab == 3 ? "person.fill" : "person", index: 3)
-                    
-                }
-                .padding(.top, 8)
-                .padding(.bottom, 8)
-                .padding(.horizontal, 20)
-                .frame(height: 91)
-                .background(Color.white)
             }
             
+            // The tab bar belongs outside NavigationStack
+            HStack(alignment: .bottom) {
+                tabButton(
+                    title: "Home",
+                    icon: selectedTab == 0 ? "house.fill" : "house",
+                    index: 0
+                )
+                
+                tabButton(
+                    title: "Members",
+                    icon: selectedTab == 1 ? "person.2.fill" : "person.2",
+                    index: 1
+                )
+                
+                tabButton(
+                    title: "Messages",
+                    icon: selectedTab == 2 ? "message.fill" : "message",
+                    index: 2
+                )
+                
+                tabButton(
+                    title: "Profile",
+                    icon: selectedTab == 3 ? "person.fill" : "person",
+                    index: 3
+                )
+            }
+            .padding(.top, 8)
+            .padding(.bottom, 8)
+            .padding(.horizontal, 20)
+            .frame(height: 91)
+            .background(Color.white)
         }
+        
+        
     }
     
     @ViewBuilder
@@ -72,7 +84,7 @@ struct NavigationBar: View {
                     .renderingMode(.template)
                     .font(.system(size: 24))
                     .foregroundStyle(selectedTab == index ? KoinoColor.primary : KoinoColor.onSurfaceVariant)
-                   
+                
                 
                 Text(
                     title,

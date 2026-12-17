@@ -93,7 +93,7 @@ struct ProfileView: View {
                             ProfileMenuRow(item: item)
                         }
                         
-                        if item.id != accountItems.last?.id {
+                        if item.id != memberActions.last?.id {
                             Divider()
                         }
                     }
@@ -107,15 +107,14 @@ struct ProfileView: View {
             }
             
         }
-        .navigationDestination(isPresented: $showPrivacySecurity) {
-            PrivacySecurityView()
-                .navigationBarBackButtonHidden()
-        }
         .padding(.horizontal, KoinoSpacing.screenHorizontal)
         .padding(.vertical, KoinoSpacing.xxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .navigationBarBackButtonHidden(true)
         .background(KoinoColor.background.ignoresSafeArea())
+        .navigationDestination(isPresented: $showPrivacySecurity) {
+            PrivacySecurityView()
+        }
         
     }
     
