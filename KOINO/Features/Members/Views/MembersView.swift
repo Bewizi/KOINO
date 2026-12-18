@@ -9,16 +9,16 @@ import SwiftUI
 
 struct MembersView: View {
     @State private var searchText = ""
-    
+
     var body: some View {
         VStack(alignment: .leading){
             header
             searchField
                 .padding(.bottom, KoinoSpacing.lg)
             ScrollView(showsIndicators: false) {
-                    ForEach(members) { member in
-                        MemberCard(member: member)
-                    }
+                ForEach(members) { member in
+                    MemberCard(member: member)
+                }
             }
             
         }
@@ -34,9 +34,9 @@ struct MembersView: View {
             Text("Members")
                 .font(KoinoFont.displayLarge)
                 .foregroundStyle(KoinoColor.onBackground)
-
+            
             Spacer()
-
+            
             Text("42 in fellowship")
                 .font(KoinoFont.bodyLarge)
                 .foregroundStyle(KoinoColor.onSurfaceVariant)
@@ -48,7 +48,7 @@ struct MembersView: View {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 24))
                 .foregroundStyle(KoinoColor.onSurfaceVariant)
-
+            
             TextField("Search members by name...", text: $searchText)
                 .font(KoinoFont.bodyLarge)
         }
@@ -62,7 +62,7 @@ struct MembersView: View {
         }
     }
     
-   
+    
 }
 
 #Preview {

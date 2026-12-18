@@ -8,19 +8,63 @@
 import SwiftUI
 
 
-struct Member: Identifiable {
+struct Member: Identifiable, Hashable {
     let id = UUID()
     let name: String
     let role: String
     let joinedDate: String
+    let about: String
+    let involvements: [String]
+    let imageName: String
+    let isOnline: Bool
 }
 
 let members = [
-    Member(name: "Maya Lin", role: "Small group host", joinedDate: "Mar 2023"),
-    Member(name: "Daniel Okafor", role: "Worship team", joinedDate: "Jan 2022"),
-    Member(name: "Sofia Reyes", role: "Hospitality crew", joinedDate: "Sep 2023"),
-    Member(name: "Caleb Brooks", role: "College ministry", joinedDate: "Nov 2024"),
-    Member(name: "Noah Patel", role: "Media & Sound", joinedDate: "May 2024"),
+    Member(
+        name: "Maya Lin",
+        role: "Small group host",
+        joinedDate: "Mar 2023",
+        about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
+        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        imageName: "profile",
+        isOnline: true
+    ),
+    Member(
+        name: "Daniel Okafor",
+        role: "Worship team",
+        joinedDate: "Jan 2022",
+        about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
+        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        imageName: "profile",
+        isOnline: true
+    ),
+    Member(
+        name: "Sofia Reyes",
+        role: "Hospitality crew",
+        joinedDate: "Sep 2023",
+        about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
+        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        imageName: "profile",
+        isOnline: true
+    ),
+    Member(
+        name: "Caleb Brooks",
+        role: "College ministry",
+        joinedDate: "Nov 2024",
+        about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
+        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        imageName: "profile",
+        isOnline: true
+    ),
+    Member(
+        name: "Noah Patel",
+        role: "Media & Sound",
+        joinedDate: "May 2024",
+        about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
+        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        imageName: "profile",
+        isOnline: true
+    ),
 ]
 
 
@@ -40,17 +84,19 @@ struct MemberCard: View {
                     Text(member.name)
                         .font(KoinoFont.headlineMedium)
                         .foregroundStyle(KoinoColor.onSurface)
-
+                    
                     Text("\(member.role) · \(member.joinedDate)")
                         .font(KoinoFont.bodyLarge)
                         .foregroundStyle(KoinoColor.onSurfaceVariant)
                 }
             }
-           
-
+            
+            
             HStack(spacing: KoinoSpacing.md) {
-                Button("View Profile") {
-                    // Add profile navigation later
+                NavigationLink {
+                    MemberDetailView(member: member)
+                } label: {
+                    Text("View Profile")
                 }
                 .buttonStyle(
                     KoinoPrimaryButtonStyle(
@@ -58,7 +104,7 @@ struct MemberCard: View {
                         foregroundStyle: KoinoColor.onSecondary
                     )
                 )
-
+                
                 Button("Start Conversation") {
                     // Add messaging navigation later
                 }
@@ -76,7 +122,11 @@ struct MemberCard: View {
             Member(
                 name: "Maya Lin",
                 role: "Small group host",
-                joinedDate: "Mar 2023"
+                joinedDate: "Mar 2023",
+                about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
+                involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+                imageName: "",
+                isOnline: true
             ),
     )
 }

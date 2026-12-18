@@ -46,33 +46,35 @@ let accountItems = [
         color: KoinoColor.error
     )
 ]
+
+
 struct ProfileMenuRow: View {
     let item: ProfileMenuItem
     var body: some View {
-            HStack(spacing: KoinoSpacing.lg) {
-                        Image(systemName: item.icon)
-                            .font(.system(size: 22))
-                            .foregroundStyle(item.color)
-                            .frame(width: 28)
-
-                        Text(item.title)
-                            .font(KoinoFont.titleLarge)
-                            .foregroundStyle(item.color == KoinoColor.error
-                                ? KoinoColor.error
-                                : KoinoColor.onSurface)
-
-                        Spacer()
-
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(item.color == KoinoColor.error
-                                ? KoinoColor.error
-                                : KoinoColor.onSurfaceVariant)
-                    }
-                    .padding(.horizontal, KoinoSpacing.xxl)
-                    .frame(height: 72)
+        HStack(spacing: KoinoSpacing.lg) {
+            Image(systemName: item.icon)
+                .font(.system(size: 22))
+                .foregroundStyle(item.color)
+                .frame(width: 28)
+            
+            Text(item.title)
+                .font(KoinoFont.titleLarge)
+                .foregroundStyle(item.color == KoinoColor.error
+                                 ? KoinoColor.error
+                                 : KoinoColor.onSurface)
+            
+            Spacer()
+            
+            Image(systemName: "chevron.right")
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(item.color == KoinoColor.error
+                                 ? KoinoColor.error
+                                 : KoinoColor.onSurfaceVariant)
         }
-      
+        .padding(.horizontal, KoinoSpacing.xxl)
+        .frame(height: 72)
+    }
+    
 }
 
 #Preview {
