@@ -50,9 +50,5 @@ struct MessageBubble: View {
 }
 
 #Preview {
-    MessageBubble(message: ChatMessage(
-        text: "Hey Hannah! How are you holding up this week?",
-        time: "9:41 AM",
-        isCurrentUser: false
-    ),)
+    MessageBubble(message: ChatMessage(id: UUID(), conversationID: UUID(), senderID:  UUID(), text: "Hey Hannah! How are you holding up this week?", sentAt: Date(), isCurrentUser: false))
 }

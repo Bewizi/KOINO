@@ -7,11 +7,11 @@
 
 import Foundation
 
-protocol ChatService{
-    func fetchMessages(for coversationID: UUID) async throws ->[ChatMessage]
+protocol ChatService {
+    func fetchMessages(for conversationID: UUID) async throws -> [ChatMessage]
     
     func sendMessage(
         _ text: String,
         to conversationID: UUID
-    )async throws -> ChatMessage
+    ) async throws -> ChatMessage
 }

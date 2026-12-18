@@ -8,22 +8,34 @@
 import SwiftUI
 
 struct VerifyEmailView: View {
-    
-    let numberOfFields: Int
 
-    @State private var enterValue = Array(repeating: "", count: 6)
+    let numberOfFields: Int
+    let user: MockAuthenticatedUser
+
+    @State private var enterValue: [String]
     @FocusState private var textFieldFocus: Int?
-    @State private var oldValue = ""
+    @State private var didResend = false
+    @State private var errorMessage: String?
+    @State private var showsPendingApproval = false
     
-    init(numberOfFields: Int){
+    init(
+        numberOfFields: Int = 6,
+        user: MockAuthenticatedUser = MockAuthenticatedUser(
+            fullName: "Hannah Kim",
+            email: "hannah.kim@gracefellowship.org"
+        )
+    ) {
         self.numberOfFields = numberOfFields
-        
+        self.user = user
+        _enterValue = State(initialValue: Array(repeating: "", count: numberOfFields))
+    }
+
+    private var isCodeComplete: Bool {
+        enterValue.allSatisfy { $0.count == 1 }
     }
     
-    
     var body: some View {
-        VStack{
-            //            icon
+        VStack {
             ZStack{
                 Circle()
                     .fill(KoinoColor.secondary)
@@ -38,7 +50,7 @@ struct VerifyEmailView: View {
                 Text("Verify your email")
                     .font(KoinoFont.headlineLarge)
                     .foregroundStyle(KoinoColor.onBackground)
-                Text("Enter the 6-digit code we sent to \(Text("hannah.kim@gracefellowship.org").foregroundStyle(KoinoColor.onSurfaceVariant))")
+                Text("Enter the \(numberOfFields)-digit code we sent to \(Text(user.email).foregroundStyle(KoinoColor.onSurfaceVariant))")
                     .font(KoinoFont.bodyMedium)
                     .foregroundStyle(KoinoColor.onBackground)
             }
@@ -51,12 +63,8 @@ struct VerifyEmailView: View {
                         .foregroundStyle(KoinoColor.onBackground)
                     
                     HStack(spacing: 12){
-                        ForEach(0..<6, id: \.self) { index in
-                            TextField("", text: $enterValue[index], onEditingChanged: { editing in
-                                
-                                if editing {
-                                    oldValue = enterValue[index]
-                                }})
+                        ForEach(0..<numberOfFields, id: \.self) { index in
+                            TextField("", text: $enterValue[index])
                             .foregroundStyle(KoinoColor.onBackground)
                             .keyboardType(.numberPad)
                             .frame(width: 48, height: 48, alignment: .center)
@@ -68,53 +76,58 @@ struct VerifyEmailView: View {
                             .multilineTextAlignment(.center)
                             .focused($textFieldFocus, equals: index)
                             .tag(index)
-                            .onChange(of: enterValue[index]) {_, newValue in
-                                if enterValue[index].count > 1 {
-                                    
-                                    let currentValue = Array(enterValue[index])
-                                    
-                                    if currentValue[0] == Character(oldValue){
-                                        enterValue[index] = String(enterValue[index].suffix(1))
-                                    }else{
-                                        
-                                        enterValue[index] = String(enterValue[index].prefix(1))
-                                    }
+                            .onChange(of: enterValue[index]) { _, newValue in
+                                let digit = newValue.filter(\.isNumber).prefix(1)
+                                let trimmedValue = String(digit)
+
+                                if enterValue[index] != trimmedValue {
+                                    enterValue[index] = trimmedValue
+                                    return
                                 }
-                                
-                                if !newValue.isEmpty{
-                                    if index == numberOfFields - 1 {
-                                        textFieldFocus = nil
-                                    }else{
-                                        textFieldFocus = (textFieldFocus ?? 0) + 1
-                                    }
-                                }else{
-                                    textFieldFocus = (textFieldFocus ?? 0) - 1
+
+                                if !trimmedValue.isEmpty {
+                                    textFieldFocus = index < numberOfFields - 1 ? index + 1 : nil
+                                } else if index > 0 {
+                                    textFieldFocus = index - 1
                                 }
                             }
-                            
                         }
                     }
                 }
-                
-                HStack{
-                    Image(systemName: "checkmark.circle")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 20)
-                        .foregroundStyle(KoinoColor.depths)
-                    Text("Verification email resent. Check your inbox.")
-                        .font(KoinoFont.bodyMedium)
-                        .foregroundStyle(KoinoColor.depths)
+
+                if let errorMessage {
+                    AuthValidationMessage(message: errorMessage)
                 }
-                .padding(KoinoSpacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(height: 64)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(KoinoColor.successContainer)
-                )
-                
-                Button("Verify Email"){}
+
+                if didResend {
+                    HStack {
+                        Image(systemName: "checkmark.circle")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20)
+                            .foregroundStyle(KoinoColor.depths)
+                        Text("Verification email resent. Check your inbox.")
+                            .font(KoinoFont.bodyMedium)
+                            .foregroundStyle(KoinoColor.depths)
+                    }
+                    .padding(KoinoSpacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(height: 64)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(KoinoColor.successContainer)
+                    )
+                }
+
+                Button("Verify Email") {
+                    guard isCodeComplete else {
+                        errorMessage = "Enter the complete verification code."
+                        return
+                    }
+
+                    errorMessage = nil
+                    showsPendingApproval = true
+                }
                     .buttonStyle(KoinoPrimaryButtonStyle())
             }
             .koinoCard()
@@ -126,7 +139,8 @@ struct VerifyEmailView: View {
                     .foregroundStyle(KoinoColor.onSurfaceVariant)
                 
                 Button("Resend Verification Email") {
-                    // Add profile navigation later
+                    errorMessage = nil
+                    didResend = true
                 }
                 .buttonStyle(
                     KoinoPrimaryButtonStyle(
@@ -145,6 +159,9 @@ struct VerifyEmailView: View {
         .padding(.vertical, KoinoSpacing.xxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .navigationBarBackButtonHidden(true)
+        .navigationDestination(isPresented: $showsPendingApproval) {
+            PendingApprovalView(user: user)
+        }
         .background(KoinoColor.background.ignoresSafeArea())
     }
 }

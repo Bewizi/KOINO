@@ -17,7 +17,11 @@ struct MessagesView: View {
             ScrollView(showsIndicators: false) {
                     ForEach(messages) { message in
                         NavigationLink{
-                            ConversationView(contactName: message.name)
+                            ConversationView(
+                                contactName: message.name,
+                                conversationID: message.id,
+                                chatService: MockChatService.shared
+                            )
                         }label: {
                             MessageCard(message: message)
                         }

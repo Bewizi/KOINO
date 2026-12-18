@@ -1,8 +1,10 @@
 import Foundation
 
-struct MockAuthenticatedUser {
+struct MockAuthenticatedUser: Identifiable, Hashable {
     let fullName: String
     let email: String
+
+    var id: String { email.lowercased() }
 }
 
 enum MockAuthenticationError: LocalizedError {

@@ -33,18 +33,18 @@ let members = [
         role: "Worship team",
         joinedDate: "Jan 2022",
         about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
-        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        involvements: ["Tuesday Small Group", "Team", "Trail Walks"],
         imageName: "profile",
-        isOnline: true
+        isOnline: false
     ),
     Member(
         name: "Sofia Reyes",
         role: "Hospitality crew",
         joinedDate: "Sep 2023",
         about: "Small group host & industrial design student.Always down for iced matcha, acoustic worship nights, and Saturday morning trail walks with the crew.",
-        involvements: ["Tuesday Small Group", "Hospitality Team", "Trail Walks"],
+        involvements: ["Wednesday Small Group", "Hospitality Team", "Trail Walks"],
         imageName: "profile",
-        isOnline: true
+        isOnline: false
     ),
     Member(
         name: "Caleb Brooks",

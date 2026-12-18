@@ -4,6 +4,7 @@ import SwiftUI
 struct RegistrationView: View {
     @StateObject private var viewModel = RegistrationViewModel()
     @FocusState private var focusedField: Field?
+    @State private var verificationUser: MockAuthenticatedUser?
     
     private enum Field { case fullName, email, phone, password, confirmation }
     
@@ -92,7 +93,10 @@ struct RegistrationView: View {
                     
                     Button {
                         focusedField = nil
-                        Task { await viewModel.register() }
+                        Task {
+                            await viewModel.register()
+                            verificationUser = viewModel.registeredUser
+                        }
                     } label: {
                         if viewModel.isLoading {
                             ProgressView().tint(KoinoColor.onPrimary)
@@ -123,10 +127,8 @@ struct RegistrationView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .scrollDismissesKeyboard(.interactively)
-        .alert("Account created", isPresented: $viewModel.isRegistered) {
-            Button("Continue", role: .cancel) { }
-        } message: {
-            Text("Mock registration successful. Welcome to Koino!")
+        .navigationDestination(item: $verificationUser) { user in
+            VerifyEmailView(user: user)
         }
     }
     

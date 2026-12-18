@@ -147,7 +147,7 @@ struct MemberDetailView: View {
                 .foregroundStyle(KoinoColor.onBackground)
             
             FlowLayout(horizontalSpacing: KoinoSpacing.sm, verticalSpacing: KoinoSpacing.sm) {
-                ForEach(["Tuesday Small Group", "Hospitality Team", "Trail Walks"], id: \.self) { involvement in
+                ForEach(member.involvements, id: \.self) { involvement in
                     Text(involvement)
                         .font(KoinoFont.bodyMedium)
                         .foregroundStyle(KoinoColor.onSurface)

@@ -8,17 +8,28 @@
 import SwiftUI
 
 struct ConversationView: View {
-    @State private var messageText = ""
-    @State private var conversationMessages = chatMessages
+    @StateObject private var viewModel: ConversationViewModel
     @State private var showingReportBlock = false
     let contactName: String
+
+    init(
+        contactName: String,
+        conversationID: UUID = UUID(),
+        chatService: any ChatService = MockChatService.shared
+    ) {
+        self.contactName = contactName
+        _viewModel = StateObject(wrappedValue: ConversationViewModel(
+            conversationID: conversationID,
+            chatService: chatService
+        ))
+    }
     var body: some View {
         VStack{
             ConversationHeader(contactName: contactName) {
                 showingReportBlock = true
             }
-                .frame(maxWidth: .infinity)
-                .koinoCard()
+            .frame(maxWidth: .infinity)
+            .koinoCard()
             
             ScrollView(showsIndicators: false){
                 Text("Today")
@@ -28,16 +39,21 @@ struct ConversationView: View {
                     .background(KoinoColor.surfaceContainerLow)
                     .clipShape(Capsule())
                 
-                ForEach(chatMessages){
+                ForEach(viewModel.messages){
                     message in
                     MessageBubble(message: message)
                 }
             }
         }
         .safeAreaInset(edge: .bottom) {
-            MessageComposer(text: $messageText) {
-                    sendMessage()
+            MessageComposer(text: $viewModel.draft) {
+                Task {
+                    await viewModel.sendMessage()
                 }
+            }
+            .task {
+                await viewModel.loadMessages()
+            }
         }
         .padding(.horizontal, KoinoSpacing.screenHorizontal)
         .padding(.vertical, KoinoSpacing.xxl)
@@ -49,23 +65,6 @@ struct ConversationView: View {
         }
     }
     
-    private func sendMessage() {
-        let trimmedText = messageText.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
-
-        guard !trimmedText.isEmpty else { return }
-
-        conversationMessages.append(
-            ChatMessage(
-                text: trimmedText,
-                time: "Now",
-                isCurrentUser: true
-            )
-        )
-
-        messageText = ""
-    }
 }
 
 #Preview {

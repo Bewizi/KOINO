@@ -12,7 +12,7 @@ final class RegistrationViewModel: ObservableObject {
     @Published var isConfirmPasswordVisible = false
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
-    @Published var isRegistered = false
+    @Published private(set) var registeredUser: MockAuthenticatedUser?
 
     private let authenticationService: MockAuthenticationService
 
@@ -48,13 +48,12 @@ final class RegistrationViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            _ = try await authenticationService.register(
+            registeredUser = try await authenticationService.register(
                 fullName: fullName,
                 email: email,
                 phoneNumber: phoneNumber,
                 password: password
             )
-            isRegistered = true
         } catch {
             errorMessage = error.localizedDescription
         }

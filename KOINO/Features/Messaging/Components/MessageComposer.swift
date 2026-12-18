@@ -37,5 +37,8 @@ struct MessageComposer: View {
 }
 
 #Preview {
-    MessageComposer(text: .constant("hello how are you doing"), onSend: {})
+    MessageComposer(
+        text: .constant("hello how are you doing"),
+        onSend: {}
+    )
 }
