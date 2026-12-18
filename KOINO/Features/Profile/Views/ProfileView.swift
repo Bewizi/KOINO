@@ -73,7 +73,6 @@ struct ProfileView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .navigationBarBackButtonHidden(true)
         .background(KoinoColor.background.ignoresSafeArea())
-        
     }
 }
 

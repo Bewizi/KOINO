@@ -104,8 +104,22 @@ struct MemberDetailView: View {
                     )
             }
             
-            Button("Start Message"){}
-                .buttonStyle(KoinoPrimaryButtonStyle())
+            NavigationLink{
+                ConversationView(contactName: member.name)
+            }label: {
+                HStack{
+                    Image(systemName: "message")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20)
+        
+                    Text("Start Conversation")
+                        .font(KoinoFont.labelLarge)
+                    
+                }            }
+                .buttonStyle(KoinoPrimaryButtonStyle(
+                    foregroundStyle: KoinoColor.surface
+                ))
         }
         .padding(.vertical, KoinoSpacing.xl)
         .frame(maxWidth: .infinity)
