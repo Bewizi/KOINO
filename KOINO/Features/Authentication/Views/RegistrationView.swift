@@ -5,10 +5,14 @@ struct RegistrationView: View {
     @StateObject private var viewModel = RegistrationViewModel()
     @FocusState private var focusedField: Field?
     @State private var verificationUser: MockAuthenticatedUser?
+    @State private var processedImage: Image?
+    @State private var selectedItem: PhotosPickerItem?
     
     private enum Field { case fullName, email, phone, password, confirmation }
     
     @State private var isOn = false
+    
+    
     
     var body: some View {
         ScrollView {
@@ -23,21 +27,37 @@ struct RegistrationView: View {
                 }
                 
                 VStack(spacing: KoinoSpacing.sm) {
-                    PhotosPicker(selection: .constant(nil as PhotosPickerItem?), matching: .images) {
-                        VStack(spacing: KoinoSpacing.sm) {
-                            Image(systemName: "camera")
-                                .font(.system(size: 32, weight: .medium))
+                    PhotosPicker(selection: $selectedItem) {
+                        if let processedImage{
+                            processedImage
+                                .resizable()
+                                .scaledToFill()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 150)
+                                .clipShape(Circle())
+                        }else{
+                            
+                            VStack{
+                                VStack(spacing: KoinoSpacing.sm) {
+                                    Image(systemName: "photo.badge.plus")
+                                        .font(.system(size: 32, weight: .medium))
+                                }
+                                .foregroundStyle(KoinoColor.primary)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 150)
+                                .background(KoinoColor.secondary)
+                                .clipShape(Circle())
+                                Text("Upload profile photo")
+                                    .font(KoinoFont.titleMedium)
+                                    .foregroundStyle(KoinoColor.primary)
+                            }
+                            
                         }
-                        .foregroundStyle(KoinoColor.primary)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 150)
-                        .background(KoinoColor.secondary)
-                        .clipShape(Circle())
+                       
                     }
-                    Text("Upload profile photo")
-                        .font(KoinoFont.titleMedium)
-                        .foregroundStyle(KoinoColor.primary)
-                    
+                    .buttonStyle(.plain)
+                    .onChange(of: selectedItem, loadImage)
+                
                 }
                 .frame(maxWidth: .infinity)
                 
@@ -130,6 +150,8 @@ struct RegistrationView: View {
         .navigationDestination(item: $verificationUser) { user in
             VerifyEmailView(user: user)
         }
+        
+        
     }
     
     @ViewBuilder
@@ -154,6 +176,18 @@ struct RegistrationView: View {
                     Image(systemName: isVisible.wrappedValue ? "eye.slash" : "eye")
                         .foregroundStyle(KoinoColor.onSurfaceVariant)
                 }
+            }
+        }
+    }
+    
+    func loadImage() {
+        Task {
+            do {
+                guard let imageData = try await selectedItem?.loadTransferable(type: Data.self) else { return }
+                guard let inputImage = UIImage(data: imageData) else { return }
+                processedImage = Image(uiImage: inputImage)
+            } catch {
+                processedImage = nil
             }
         }
     }
