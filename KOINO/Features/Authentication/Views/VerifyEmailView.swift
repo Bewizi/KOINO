@@ -10,24 +10,25 @@ import SwiftUI
 struct VerifyEmailView: View {
 
     let numberOfFields: Int
-    let user: MockAuthenticatedUser
+    let user: AuthenticatedUser
+    let token: String
 
     @State private var enterValue: [String]
     @FocusState private var textFieldFocus: Int?
     @State private var didResend = false
     @State private var errorMessage: String?
     @State private var showsPendingApproval = false
+    @State private var isLoading = false
     
     init(
         numberOfFields: Int = 6,
-        user: MockAuthenticatedUser = MockAuthenticatedUser(
-            fullName: "Hannah Kim",
-            email: "hannah.kim@gracefellowship.org"
-        )
+        user:AuthenticatedUser,
+        token: String
     ) {
         self.numberOfFields = numberOfFields
         self.user = user
         _enterValue = State(initialValue: Array(repeating: "", count: numberOfFields))
+        self.token = token
     }
 
     private var isCodeComplete: Bool {
@@ -119,14 +120,37 @@ struct VerifyEmailView: View {
                     )
                 }
 
-                Button("Verify Email") {
+                Button {
                     guard isCodeComplete else {
                         errorMessage = "Enter the complete verification code."
                         return
                     }
-
-                    errorMessage = nil
-                    showsPendingApproval = true
+                    
+                    let code = enterValue.joined()
+                    
+                    Task{
+                        isLoading = true
+                        errorMessage = nil
+                        
+                        do {
+                            _ = try await AuthenticatedService().verifyCode(
+                                code: code,
+                                token: token
+                            )
+                            
+                            showsPendingApproval = true
+                        }catch{
+                            errorMessage = error.localizedDescription
+                        }
+                        isLoading = false
+                    }
+                }
+                label:{
+                    if isLoading {
+                        ProgressView()
+                    }else{
+                        Text("Verify Email")
+                    }
                 }
                     .buttonStyle(KoinoPrimaryButtonStyle())
             }
@@ -167,5 +191,5 @@ struct VerifyEmailView: View {
 }
 
 #Preview {
-    VerifyEmailView(numberOfFields: 6)
+    VerifyEmailView(numberOfFields: 6, user: AuthenticatedUser(id: "preview-id", fullName: "Hannah Kim", email: "hannah@example.com", phoneNumber: nil), token: "preview-token")
 }

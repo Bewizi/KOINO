@@ -12,12 +12,13 @@ final class RegistrationViewModel: ObservableObject {
     @Published var isConfirmPasswordVisible = false
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
-    @Published private(set) var registeredUser: MockAuthenticatedUser?
+    @Published private(set) var registrationToken: String?
+    @Published private(set) var registeredUser: AuthenticatedUser?
 
-    private let authenticationService: MockAuthenticationService
+    private let authenticationService: AuthenticatedService
 
-    init(authenticationService: MockAuthenticationService? = nil) {
-        self.authenticationService = authenticationService ?? MockAuthenticationService()
+    init(authenticationService: AuthenticatedService? = nil) {
+        self.authenticationService = authenticationService ?? AuthenticatedService()
     }
 
     func register() async {
@@ -48,12 +49,15 @@ final class RegistrationViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            registeredUser = try await authenticationService.register(
+            let response = try await authenticationService.register(
                 fullName: fullName,
                 email: email,
                 phoneNumber: phoneNumber,
-                password: password
+                password: password,
+                passwordConfirmation: confirmPassword
             )
+            registrationToken = response.token
+            registeredUser = response.user
         } catch {
             errorMessage = error.localizedDescription
         }

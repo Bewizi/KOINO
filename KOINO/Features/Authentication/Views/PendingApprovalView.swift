@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PendingApprovalView: View {
-    let user: MockAuthenticatedUser
+    let user: AuthenticatedUser
 
     @Environment(\.dismiss) private var dismiss
     @State private var showsPendingAlert = false
@@ -151,7 +151,7 @@ private struct PendingApprovalIllustration: View {
 }
 
 private struct PendingUserCard: View {
-    let user: MockAuthenticatedUser
+    let user: AuthenticatedUser
 
     var body: some View {
         HStack(spacing: 20) {
@@ -210,10 +210,7 @@ private struct PendingSecondaryButtonStyle: ButtonStyle {
 #Preview {
     NavigationStack {
         PendingApprovalView(
-            user: MockAuthenticatedUser(
-                fullName: "Hannah Kim",
-                email: "hannah.kim@gracefellowship.org"
-            )
+            user: AuthenticatedUser(id: "preview-id", fullName: "Hannah Kim", email: "hannah@example.com", phoneNumber: nil),
         )
     }
 }

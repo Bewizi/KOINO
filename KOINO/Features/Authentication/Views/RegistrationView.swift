@@ -4,9 +4,10 @@ import SwiftUI
 struct RegistrationView: View {
     @StateObject private var viewModel = RegistrationViewModel()
     @FocusState private var focusedField: Field?
-    @State private var verificationUser: MockAuthenticatedUser?
+    @State private var verificationUser: AuthenticatedUser?
     @State private var processedImage: Image?
     @State private var selectedItem: PhotosPickerItem?
+    
     
     private enum Field { case fullName, email, phone, password, confirmation }
     
@@ -148,7 +149,9 @@ struct RegistrationView: View {
         .navigationBarBackButtonHidden(true)
         .scrollDismissesKeyboard(.interactively)
         .navigationDestination(item: $verificationUser) { user in
-            VerifyEmailView(user: user)
+            if let token = viewModel.registrationToken{
+                VerifyEmailView(user: user, token: token)
+            }
         }
         
         

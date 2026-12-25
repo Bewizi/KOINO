@@ -10,10 +10,10 @@ final class LoginViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var isSignedIn = false
 
-    private let authenticationService: MockAuthenticationService
+    private let authenticationService: AuthenticatedService
 
-    init(authenticationService: MockAuthenticationService? = nil) {
-        self.authenticationService = authenticationService ?? MockAuthenticationService()
+    init(authenticationService: AuthenticatedService? = nil) {
+        self.authenticationService = authenticationService ?? AuthenticatedService()
     }
 
     var isValid: Bool {
@@ -37,8 +37,9 @@ final class LoginViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            _ = try await authenticationService.login(email: email, password: password)
+            let response = try await authenticationService.login(email: email, password: password)
             isSignedIn = true
+            
         } catch {
             errorMessage = error.localizedDescription
         }

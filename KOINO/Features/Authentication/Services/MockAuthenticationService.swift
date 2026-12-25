@@ -31,3 +31,33 @@ struct MockAuthenticationService {
         return MockAuthenticatedUser(fullName: fullName, email: email)
     }
 }
+
+
+struct AuthenticatedService {
+    func login(email: String, password: String) async throws -> LoginResponse{
+        let body = LoginRequest(email: email, password: password)
+        
+        let response: LoginResponse = try await Server.shared.request(path: "/api/login", method: "POST", body: body)
+        
+        return response
+    }
+    
+    func register(fullName: String, email: String, phoneNumber: String, password: String, passwordConfirmation: String) async throws -> LoginResponse{
+        
+        let body = RegisterRequest(fullName: fullName, email: email, phoneNumber: phoneNumber, password: password, passwordConfirmation: passwordConfirmation)
+        
+        let response: LoginResponse = try await Server.shared.request(path: "/api/register", method: "POST", body: body)
+        
+        return response
+    }
+    
+    func verifyCode( code:String, token: String )async throws-> VerifyEmailResponse {
+        let body = VerifyEmailRequest(code: code)
+        
+        let response: VerifyEmailResponse =
+        try await Server.shared.request(path: "/api/email/verify-code", method: "POST", body: body, token: token)
+        
+        return response
+        
+    }
+}
