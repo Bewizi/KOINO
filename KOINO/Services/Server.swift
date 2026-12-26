@@ -10,7 +10,7 @@ import Foundation
 final class Server{
     static let shared = Server()
     
-    private let baseUrl = "https://25b3-105-113-68-182.ngrok-free.app"
+    private let baseUrl = "https://d940-105-113-96-77.ngrok-free.app"
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
     
