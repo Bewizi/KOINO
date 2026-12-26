@@ -5,6 +5,7 @@ struct PendingApprovalView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var showsPendingAlert = false
+    @State private var showsNavigationBar = false
 
     var body: some View {
         ScrollView {
@@ -54,6 +55,10 @@ struct PendingApprovalView: View {
                         showsPendingAlert = true
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
+                    .navigationDestination(isPresented: $showsNavigationBar){
+                        NavigationBar(user: user)
+                            .navigationBarBackButtonHidden(true)
+                    }
 
                     Button {
                         dismiss()

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ProfileView: View {
+    let user: AuthenticatedUser
     var body: some View {
         ScrollView(.vertical, showsIndicators: false){
             VStack(spacing: KoinoSpacing.xl){
@@ -19,7 +20,7 @@ struct ProfileView: View {
                         .clipShape(Circle())
                     
                     VStack(spacing: KoinoSpacing.xs){
-                        Text("Maya Lin")
+                        Text("\(user.fullName)")
                             .font(KoinoFont.headlineLarge)
                             .foregroundStyle(KoinoColor.onSurface)
                         Text("Member since March 2023")
@@ -77,5 +78,13 @@ struct ProfileView: View {
 }
 
 #Preview {
-    ProfileView()
+    ProfileView(
+        user:
+            AuthenticatedUser(
+                    id: "preview-id",
+                    fullName: "Hannah Kim",
+                    email: "hannah@example.com",
+                    phoneNumber: nil
+            )
+    )
 }

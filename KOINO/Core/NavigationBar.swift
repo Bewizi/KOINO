@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct NavigationBar: View {
+    let user: AuthenticatedUser
     @State private var selectedTab = 0
     var body: some View {
         VStack(spacing: 0) {
@@ -17,15 +18,15 @@ struct NavigationBar: View {
                 Group {
                     switch selectedTab {
                     case 0:
-                        HomeView()
+                        HomeView(user:user)
                     case 1:
                         MembersView()
                     case 2:
                         MessagesView()
                     case 3:
-                        ProfileView()
+                        ProfileView(user:user)
                     default:
-                        HomeView()
+                        HomeView(user:user)
                     }
                 }
             }
@@ -101,5 +102,10 @@ struct NavigationBar: View {
 }
 
 #Preview {
-    NavigationBar()
+    NavigationBar(user: AuthenticatedUser(
+        id: "preview-id",
+        fullName: "Hannah Kim",
+        email: "hannah@example.com",
+        phoneNumber: nil
+    ))
 }

@@ -4,6 +4,7 @@ struct LoginView: View {
     @StateObject private var viewModel = LoginViewModel()
     @FocusState private var focusedField: Field?
     @State private var showsNavigationBar = false
+    @State private var signedInUser: AuthenticatedUser?
 
     private enum Field { case email, password }
 
@@ -62,7 +63,9 @@ struct LoginView: View {
                         Task {
                             await viewModel.signIn()
                         
-                            if viewModel.isSignedIn{
+                            if viewModel.isSignedIn,
+                               let user = viewModel.signedInUser{
+                                signedInUser = user
                                 showsNavigationBar = true
                             }
                         
@@ -75,8 +78,10 @@ struct LoginView: View {
                         }
                     }
                     .navigationDestination(isPresented: $showsNavigationBar){
-                        NavigationBar()
-                            .navigationBarBackButtonHidden(true)
+                        if let user = signedInUser{
+                            NavigationBar(user: user)
+                                .navigationBarBackButtonHidden(true)
+                        }
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
                     .disabled(viewModel.isLoading)
@@ -101,11 +106,11 @@ struct LoginView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .tabBar)
-        .alert("Signed in", isPresented: $viewModel.isSignedIn) {
-            Button("Continue", role: .cancel) { }
-        } message: {
-            Text("Mock login successful. Welcome back to Koino!")
-        }
+//        .alert("Signed in", isPresented: $viewModel.isSignedIn) {
+//            Button("Continue", role: .cancel) { }
+//        } message: {
+//            Text("Mock login successful. Welcome back to Koino!")
+//        }
         .scrollDismissesKeyboard(.interactively)
     }
 }

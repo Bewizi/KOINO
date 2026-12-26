@@ -7,6 +7,7 @@ final class LoginViewModel: ObservableObject {
     @Published var password = ""
     @Published var isPasswordVisible = false
     @Published private(set) var isLoading = false
+    @Published private(set) var signedInUser: AuthenticatedUser?
     @Published var errorMessage: String?
     @Published var isSignedIn = false
 
@@ -38,6 +39,7 @@ final class LoginViewModel: ObservableObject {
 
         do {
             let response = try await authenticationService.login(email: email, password: password)
+            signedInUser = response.user
             isSignedIn = true
             
         } catch {

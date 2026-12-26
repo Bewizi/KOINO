@@ -11,20 +11,20 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "KOINO", "target-membership": [ "KOINO" ] },
+    { "kind": "folder", "path": "KOINO", "target-membership": [ "GROWTHKONNECT" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/KOINO.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/GROWTHKONNECT.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "KOINO",
+      "name": "GROWTHKONNECT",
       "id": "000000000000000100000000",
-      "product": "Products/KOINO.app",
+      "product": "Products/GROWTHKONNECT.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",

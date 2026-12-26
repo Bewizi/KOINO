@@ -8,11 +8,21 @@
 import SwiftUI
 
 struct HomeView: View {
+    var user: AuthenticatedUser
+    
+    private var firstName: String {
+        user.fullName
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .split(separator: " ")
+            .first
+            .map(String.init) ?? "there"
+    }
+    
     var body: some View {
         VStack(alignment: .leading, spacing: KoinoSpacing.xxl){
             HStack{
                 VStack(alignment: .leading, spacing: KoinoSpacing.xs){
-                    Text("Hey, Hannah")
+                    Text("Hey, \(firstName)")
                         .font(KoinoFont.headlineLarge)
                         .foregroundStyle(KoinoColor.onSurface)
                     Text("Welcome back to Grace Youth")
@@ -234,5 +244,12 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView()
+    HomeView(user:
+                AuthenticatedUser(
+                    id: "preview-id",
+                    fullName: "Hannah Kim",
+                    email: "hannah@example.com",
+                    phoneNumber: nil
+                )
+    )
 }
