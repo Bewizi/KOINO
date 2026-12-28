@@ -1,19 +1,19 @@
 import Foundation
 
-struct MockAuthenticatedUser: Identifiable, Hashable {
-    let fullName: String
-    let email: String
-
-    var id: String { email.lowercased() }
-}
-
-enum MockAuthenticationError: LocalizedError {
-    case invalidCredentials
-
-    var errorDescription: String? {
-        "The email or password is not recognised. Try again."
-    }
-}
+//struct MockAuthenticatedUser: Identifiable, Hashable {
+//    let fullName: String
+//    let email: String
+//
+//    var id: String { email.lowercased() }
+//}
+//
+//enum MockAuthenticationError: LocalizedError {
+//    case invalidCredentials
+//
+//    var errorDescription: String? {
+//        "The email or password is not recognised. Try again."
+//    }
+//}
 
 //struct MockAuthenticationService {
 //    func login(email: String, password: String) async throws -> MockAuthenticatedUser {

@@ -49,9 +49,10 @@ struct LoginView: View {
 
                     HStack {
                         Spacer()
-                        NavigationLink("Forgot Password?", destination: Text("Password reset coming soon."))
-                            .font(KoinoFont.titleMedium)
-                            .foregroundStyle(KoinoColor.primary)
+                        NavigationLink("Forgot Password?",
+                                       destination: ForgotPasswordView()
+                        )
+                        .foregroundStyle(KoinoColor.primary)
                     }
 
                     if let errorMessage = viewModel.errorMessage {
