@@ -188,9 +188,12 @@ struct RegistrationView: View {
             do {
                 guard let imageData = try await selectedItem?.loadTransferable(type: Data.self) else { return }
                 guard let inputImage = UIImage(data: imageData) else { return }
+                guard let jpegData = inputImage.jpegData(compressionQuality: 0.8) else { return }
                 processedImage = Image(uiImage: inputImage)
+                viewModel.avatarData = jpegData
             } catch {
                 processedImage = nil
+                viewModel.avatarData = nil
             }
         }
     }

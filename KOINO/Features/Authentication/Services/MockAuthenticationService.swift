@@ -42,13 +42,28 @@ struct AuthenticatedService {
         return response
     }
     
-    func register(fullName: String, email: String, phoneNumber: String, password: String, passwordConfirmation: String) async throws -> LoginResponse{
-        
-        let body = RegisterRequest(fullName: fullName, email: email, phoneNumber: phoneNumber, password: password, passwordConfirmation: passwordConfirmation)
-        
-        let response: LoginResponse = try await Server.shared.request(path: "/api/register", method: "POST", body: body)
-        
-        return response
+    func register(
+        avatarData: Data,
+        fullName: String,
+        email: String,
+        phoneNumber: String,
+        password: String,
+        passwordConfirmation: String
+    ) async throws -> LoginResponse {
+        try await Server.shared.multipartRequest(
+            path: "/api/register",
+            fields: [
+                "fullName": fullName,
+                "email": email,
+                "phoneNumber": phoneNumber,
+                "password": password,
+                "password_confirmation": passwordConfirmation
+            ],
+            fileData: avatarData,
+            fileFieldName: "avatarUrl",
+            fileName: "avatar.jpg",
+            mimeType: "image/jpeg"
+        )
     }
     
     func verifyCode( code:String, token: String )async throws-> VerifyEmailResponse {

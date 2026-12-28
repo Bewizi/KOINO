@@ -9,6 +9,7 @@ import Foundation
 
 struct AuthenticatedUser: Codable, Identifiable, Hashable {
     let id: String
+//    let avatarPath: String?
     let fullName: String
     let email: String
     let phoneNumber: String?
@@ -25,6 +26,7 @@ struct LoginRequest: Encodable{
 }
 
 struct RegisterRequest: Encodable{
+//    let avatarPath: String
     let fullName: String
     let email: String
     let phoneNumber: String
@@ -32,12 +34,13 @@ struct RegisterRequest: Encodable{
     let passwordConfirmation: String
     
     enum CodingKeys: String, CodingKey {
-           case fullName
-           case email
-           case phoneNumber
-           case password
-           case passwordConfirmation = "password_confirmation"
-       }
+//        case avatarPath
+        case fullName
+        case email
+        case phoneNumber
+        case password
+        case passwordConfirmation = "password_confirmation"
+    }
 }
 
 struct VerifyEmailRequest: Encodable {

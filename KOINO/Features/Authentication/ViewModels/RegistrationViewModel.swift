@@ -14,8 +14,10 @@ final class RegistrationViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published private(set) var registrationToken: String?
     @Published private(set) var registeredUser: AuthenticatedUser?
+    @Published var avatarData: Data?
 
     private let authenticationService: AuthenticatedService
+    
 
     init(authenticationService: AuthenticatedService? = nil) {
         self.authenticationService = authenticationService ?? AuthenticatedService()
@@ -23,6 +25,11 @@ final class RegistrationViewModel: ObservableObject {
 
     func register() async {
         errorMessage = nil
+
+        guard let avatarData else {
+            errorMessage = "Upload an image."
+            return
+        }
 
         guard !fullName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             errorMessage = "Enter your full name."
@@ -50,6 +57,7 @@ final class RegistrationViewModel: ObservableObject {
 
         do {
             let response = try await authenticationService.register(
+                avatarData: avatarData,
                 fullName: fullName,
                 email: email,
                 phoneNumber: phoneNumber,

@@ -184,7 +184,7 @@ struct VerifyEmailView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .navigationBarBackButtonHidden(true)
         .navigationDestination(isPresented: $showsPendingApproval) {
-            PendingApprovalView(user: user)
+            NavigationBar(user: user)
         }
         .background(KoinoColor.background.ignoresSafeArea())
     }

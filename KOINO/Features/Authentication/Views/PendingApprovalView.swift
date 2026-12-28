@@ -52,7 +52,7 @@ struct PendingApprovalView: View {
                 VStack(spacing: 12) {
                     Button("Continue to Home") {
                         // The home area remains protected until an administrator approves the account.
-                        showsPendingAlert = true
+                        showsPendingAlert = false
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
                     .navigationDestination(isPresented: $showsNavigationBar){
