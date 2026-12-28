@@ -12,7 +12,7 @@ struct CreateNewPasswordView: View {
     @State private var confirmPassword = ""
     @FocusState private var focusedField: Field?
     @State private var isVisible = false
-    @State private var passwordUpdate = true
+    @State private var passwordUpdate = false
     
     private enum Field { case  password, confirmation }
     
@@ -58,7 +58,7 @@ struct CreateNewPasswordView: View {
                 .padding(.bottom, KoinoSpacing.lg)
                 
                 Button{
-                    
+                    passwordUpdate = true
                 }label: {
                     Text("Reset Password")
                         .font(KoinoFont.labelLarge)
@@ -128,8 +128,8 @@ struct CreateNewPasswordView: View {
             }
             .padding(.bottom, KoinoSpacing.xl)
             
-            Button{
-                
+            NavigationLink{
+                LoginView()
             }label: {
                 Text("Back to Login")
                     .font(KoinoFont.labelLarge)

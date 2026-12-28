@@ -123,8 +123,8 @@ struct ForgotPasswordView: View {
             )
             
             VStack(alignment: .leading, spacing: KoinoSpacing.md){
-                Button{
-                    
+                NavigationLink{
+                    CreateNewPasswordView()
                 }label: {
                     HStack{
                         Image(systemName: "envelope")
@@ -135,6 +135,7 @@ struct ForgotPasswordView: View {
                     }
                 }
                 .buttonStyle(KoinoPrimaryButtonStyle())
+                
                 
                 Button{
                     
