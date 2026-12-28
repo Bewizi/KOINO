@@ -9,15 +9,52 @@ import SwiftUI
 
 struct ProfileView: View {
     let user: AuthenticatedUser
+    private var imageURL: URL? {
+        print("avatarUrl from user:", user.avatarUrl as Any)
+        guard let avatarUrl = user.avatarUrl else {
+            print("avatarUrl is nil")
+            return nil
+        }
+
+        return Server.shared.url(for: "/storage/\(avatarUrl)")
+        
+    }
+    
     var body: some View {
         ScrollView(.vertical, showsIndicators: false){
             VStack(spacing: KoinoSpacing.xl){
                 VStack(spacing:KoinoSpacing.lg){
-                    Image("profile")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 112)
-                        .clipShape(Circle())
+                    
+                    AsyncImage(url: imageURL) { phase in
+                        switch phase {
+                        case .empty:
+                            ProgressView()
+                                .frame(width: 112, height: 112)
+
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 112, height: 112)
+                                .clipShape(Circle())
+
+                        case .failure:
+                            Image("profile")
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 112, height: 112)
+                                .clipShape(Circle())
+
+                        @unknown default:
+                            Image("profile")
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 112, height: 112)
+                                .clipShape(Circle())
+                        }
+                    }
+                    
+                   
                     
                     VStack(spacing: KoinoSpacing.xs){
                         Text("\(user.fullName)")
@@ -75,6 +112,7 @@ struct ProfileView: View {
         .navigationBarBackButtonHidden(true)
         .background(KoinoColor.background.ignoresSafeArea())
     }
+    
 }
 
 #Preview {
@@ -82,6 +120,7 @@ struct ProfileView: View {
         user:
             AuthenticatedUser(
                     id: "preview-id",
+                    avatarUrl: nil,
                     fullName: "Hannah Kim",
                     email: "hannah@example.com",
                     phoneNumber: nil

@@ -104,6 +104,7 @@ struct NavigationBar: View {
 #Preview {
     NavigationBar(user: AuthenticatedUser(
         id: "preview-id",
+        avatarUrl: nil,
         fullName: "Hannah Kim",
         email: "hannah@example.com",
         phoneNumber: nil

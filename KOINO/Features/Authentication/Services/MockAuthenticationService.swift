@@ -49,6 +49,8 @@ struct AuthenticatedService {
         phoneNumber: String,
         password: String,
         passwordConfirmation: String
+        
+        
     ) async throws -> LoginResponse {
         try await Server.shared.multipartRequest(
             path: "/api/register",
@@ -65,6 +67,8 @@ struct AuthenticatedService {
             mimeType: "image/jpeg"
         )
     }
+    
+    
     
     func verifyCode( code:String, token: String )async throws-> VerifyEmailResponse {
         let body = VerifyEmailRequest(code: code)

@@ -12,13 +12,17 @@ struct VerifyEmailView: View {
     let numberOfFields: Int
     let user: AuthenticatedUser
     let token: String
+    
 
     @State private var enterValue: [String]
     @FocusState private var textFieldFocus: Int?
     @State private var didResend = false
     @State private var errorMessage: String?
-    @State private var showsPendingApproval = false
+//    @State private var showsPendingApproval = false
     @State private var isLoading = false
+    @State private var verifiedUser: AuthenticatedUser?
+    
+
     
     init(
         numberOfFields: Int = 6,
@@ -133,12 +137,12 @@ struct VerifyEmailView: View {
                         errorMessage = nil
                         
                         do {
-                            _ = try await AuthenticatedService().verifyCode(
+                            let response = try await AuthenticatedService().verifyCode(
                                 code: code,
                                 token: token
                             )
-                            
-                            showsPendingApproval = true
+                            verifiedUser = response.user
+//                            showsPendingApproval = true
                         }catch{
                             errorMessage = error.localizedDescription
                         }
@@ -183,7 +187,7 @@ struct VerifyEmailView: View {
         .padding(.vertical, KoinoSpacing.xxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .navigationBarBackButtonHidden(true)
-        .navigationDestination(isPresented: $showsPendingApproval) {
+        .navigationDestination(item: $verifiedUser) { user in
             NavigationBar(user: user)
         }
         .background(KoinoColor.background.ignoresSafeArea())
@@ -191,5 +195,5 @@ struct VerifyEmailView: View {
 }
 
 #Preview {
-    VerifyEmailView(numberOfFields: 6, user: AuthenticatedUser(id: "preview-id", fullName: "Hannah Kim", email: "hannah@example.com", phoneNumber: nil), token: "preview-token")
+    VerifyEmailView(numberOfFields: 6, user: AuthenticatedUser(id: "preview-id", avatarUrl: nil, fullName: "Hannah Kim", email: "hannah@example.com", phoneNumber: nil), token: "preview-token")
 }

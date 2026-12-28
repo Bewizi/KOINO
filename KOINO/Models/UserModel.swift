@@ -9,7 +9,7 @@ import Foundation
 
 struct AuthenticatedUser: Codable, Identifiable, Hashable {
     let id: String
-//    let avatarPath: String?
+    let avatarUrl: String?   
     let fullName: String
     let email: String
     let phoneNumber: String?

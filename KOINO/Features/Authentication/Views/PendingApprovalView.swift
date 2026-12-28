@@ -215,7 +215,7 @@ private struct PendingSecondaryButtonStyle: ButtonStyle {
 #Preview {
     NavigationStack {
         PendingApprovalView(
-            user: AuthenticatedUser(id: "preview-id", fullName: "Hannah Kim", email: "hannah@example.com", phoneNumber: nil),
+            user: AuthenticatedUser(id: "preview-id", avatarUrl: nil, fullName: "Hannah Kim", email: "hannah@example.com", phoneNumber: nil),
         )
     }
 }
