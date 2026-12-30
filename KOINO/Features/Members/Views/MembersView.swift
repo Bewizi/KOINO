@@ -16,9 +16,10 @@ struct MembersView: View {
             searchField
                 .padding(.bottom, KoinoSpacing.lg)
             ScrollView(showsIndicators: false) {
-                ForEach(members) { member in
+                ForEach(searchResults) { member in
                     MemberCard(member: member)
                 }
+//                .searchable(text: $searchText)
             }
             
         }
@@ -27,6 +28,14 @@ struct MembersView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .navigationBarBackButtonHidden(true)
         .background(KoinoColor.background.ignoresSafeArea())
+    }
+    
+    private  var searchResults: [Member] {
+        if searchText.isEmpty{
+            return members
+        }else{
+            return members.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+        }
     }
     
     private var header: some View {
