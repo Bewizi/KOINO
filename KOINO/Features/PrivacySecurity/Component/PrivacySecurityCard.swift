@@ -51,7 +51,17 @@ struct PrivacySecurityCard: View {
     var body: some View {
         VStack(spacing: 0) {
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                rowView(row)
+                if row.title == "Change Password"{
+                    NavigationLink{
+                        CreateNewPasswordView()
+                    }label:{
+                        rowView(row)
+                    }
+                    
+                }else{
+                    rowView(row)
+                }
+                
 
                 if index < rows.count - 1 {
                     Divider()

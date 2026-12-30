@@ -37,7 +37,7 @@ struct MembersView: View {
             
             Spacer()
             
-            Text("42 in fellowship")
+            Text("\(members.count) in fellowship")
                 .font(KoinoFont.bodyLarge)
                 .foregroundStyle(KoinoColor.onSurfaceVariant)
         }

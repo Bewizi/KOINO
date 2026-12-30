@@ -10,7 +10,7 @@ import Foundation
 final class Server{
     static let shared = Server()
     
-    private let baseUrl = "https://dc48-105-113-64-173.ngrok-free.app"
+    private let baseUrl = "https://growthkonnect-backend-production-xn11lu.laravel.cloud"
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
     

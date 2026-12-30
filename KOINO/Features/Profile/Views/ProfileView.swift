@@ -93,7 +93,14 @@ struct ProfileView: View {
                             } label: {
                                 ProfileMenuRow(item: item)
                             }
-                        }else if item.title == "Log Out" {
+                        }else if item.title == "Notifications"{
+                            NavigationLink{
+                                NotificationView()
+                            } label:{
+                                ProfileMenuRow(item: item)
+                            }
+                        }
+                        else if item.title == "Log Out" {
                             Button {
                                 logOut()
                             } label: {
