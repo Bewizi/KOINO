@@ -56,7 +56,7 @@ struct PendingApprovalView: View {
                     }
                     .buttonStyle(KoinoPrimaryButtonStyle())
                     .navigationDestination(isPresented: $showsNavigationBar){
-                        NavigationBar(user: user)
+                        NavigationBar(user: user, token: "")
                             .navigationBarBackButtonHidden(true)
                     }
 

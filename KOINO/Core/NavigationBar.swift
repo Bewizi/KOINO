@@ -9,7 +9,19 @@ import SwiftUI
 
 struct NavigationBar: View {
     let user: AuthenticatedUser
+    let token: String
+    let onLogout: () -> Void
     @State private var selectedTab = 0
+
+    init(
+        user: AuthenticatedUser,
+        token: String,
+        onLogout: @escaping () -> Void = {}
+    ) {
+        self.user = user
+        self.token = token
+        self.onLogout = onLogout
+    }
     var body: some View {
         VStack(spacing: 0) {
             
@@ -24,7 +36,7 @@ struct NavigationBar: View {
                     case 2:
                         MessagesView()
                     case 3:
-                        ProfileView(user:user)
+                        ProfileView(user: user, token: token, onLogout: onLogout)
                     default:
                         HomeView(user:user)
                     }
@@ -108,5 +120,5 @@ struct NavigationBar: View {
         fullName: "Hannah Kim",
         email: "hannah@example.com",
         phoneNumber: nil
-    ))
+    ), token: "preview-token", onLogout: {})
 }

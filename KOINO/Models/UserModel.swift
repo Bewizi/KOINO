@@ -57,6 +57,10 @@ struct VerificationSession {
     let token: String
 }
 
-struct ResendCodeResponse{
-    
+struct ResendVerificationResponse: Decodable {
+    let status: String
 }
+
+struct EmptyRequest:Encodable {}
+
+struct EmptyResponse: Decodable {}

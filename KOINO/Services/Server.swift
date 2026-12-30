@@ -10,7 +10,7 @@ import Foundation
 final class Server{
     static let shared = Server()
     
-    private let baseUrl = "https://3912-105-113-70-192.ngrok-free.app"
+    private let baseUrl = "https://dc48-105-113-64-173.ngrok-free.app"
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
     
@@ -134,6 +134,10 @@ final class Server{
         } catch {
             throw APError.unableToComplete
         }
+    }
+    
+    func url(for path: String) -> URL? {
+        URL(string: baseUrl + path)
     }
 }
 

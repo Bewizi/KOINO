@@ -166,9 +166,27 @@ struct VerifyEmailView: View {
                     .font(KoinoFont.bodyMedium)
                     .foregroundStyle(KoinoColor.onSurfaceVariant)
                 
-                Button("Resend Verification Email") {
+                Button{
                     errorMessage = nil
-                    didResend = true
+                    Task{
+                        isLoading = true
+                        do{
+                            try await AuthenticatedService().resendVerificationCode(token:token)
+                            didResend = true
+                            enterValue = Array(repeating: "", count: numberOfFields)
+                        }
+                        catch{
+                            errorMessage = error.localizedDescription
+                        }
+                        isLoading = false
+                    }
+                    
+                }label:{
+                    if isLoading{
+                        ProgressView()
+                    }else{
+                        Text("Resend Verification Email")
+                    }
                 }
                 .buttonStyle(
                     KoinoPrimaryButtonStyle(
@@ -188,7 +206,7 @@ struct VerifyEmailView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .navigationBarBackButtonHidden(true)
         .navigationDestination(item: $verifiedUser) { user in
-            NavigationBar(user: user)
+                            NavigationBar(user: user, token: token)
         }
         .background(KoinoColor.background.ignoresSafeArea())
     }

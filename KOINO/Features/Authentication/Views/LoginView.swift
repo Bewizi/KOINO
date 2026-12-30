@@ -5,6 +5,7 @@ struct LoginView: View {
     @FocusState private var focusedField: Field?
     @State private var showsNavigationBar = false
     @State private var signedInUser: AuthenticatedUser?
+    @State private var token = ""
 
     private enum Field { case email, password }
 
@@ -65,8 +66,10 @@ struct LoginView: View {
                             await viewModel.signIn()
                         
                             if viewModel.isSignedIn,
-                               let user = viewModel.signedInUser{
+                               let user = viewModel.signedInUser,
+                               let token = viewModel.token {
                                 signedInUser = user
+                                self.token = token
                                 showsNavigationBar = true
                             }
                         
@@ -79,8 +82,13 @@ struct LoginView: View {
                         }
                     }
                     .navigationDestination(isPresented: $showsNavigationBar){
-                        if let user = signedInUser{
-                            NavigationBar(user: user)
+                        if let user = signedInUser {
+                            NavigationBar(user: user, token: token, onLogout: {
+                                signedInUser = nil
+                                token = ""
+                                viewModel.isSignedIn = false
+                                showsNavigationBar = false
+                            })
                                 .navigationBarBackButtonHidden(true)
                         }
                     }

@@ -9,15 +9,20 @@ import SwiftUI
 
 struct ProfileView: View {
     let user: AuthenticatedUser
+    let token: String
+    let onLogout: () -> Void
+    @State private var errorMessage: String?
+    @State private var isLoggingOut = false
+    
     private var imageURL: URL? {
-        print("avatarUrl from user:", user.avatarUrl as Any)
         guard let avatarUrl = user.avatarUrl else {
-            print("avatarUrl is nil")
             return nil
+        
         }
 
-        return Server.shared.url(for: "/storage/\(avatarUrl)")
+//        return URL(string: avatarUrl)
         
+       return Server.shared.url(for: "/storage/\(avatarUrl)")
     }
     
     var body: some View {
@@ -88,6 +93,14 @@ struct ProfileView: View {
                             } label: {
                                 ProfileMenuRow(item: item)
                             }
+                        }else if item.title == "Log Out" {
+                            Button {
+                                logOut()
+                            } label: {
+                                ProfileMenuRow(item: item)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(isLoggingOut)
                         }
                         else{
                             ProfileMenuRow(item: item)
@@ -112,7 +125,28 @@ struct ProfileView: View {
         .navigationBarBackButtonHidden(true)
         .background(KoinoColor.background.ignoresSafeArea())
     }
-    
+
+    private func logOut() {
+        guard !isLoggingOut else {
+            return
+        }
+
+        isLoggingOut = true
+
+        Task {
+            do {
+                try await AuthenticatedService().logOut(token: token)
+                await MainActor.run {
+                    onLogout()
+                }
+            } catch {
+                await MainActor.run {
+                    isLoggingOut = false
+                    errorMessage = error.localizedDescription
+                }
+            }
+        }
+    }
 }
 
 #Preview {
@@ -124,6 +158,8 @@ struct ProfileView: View {
                     fullName: "Hannah Kim",
                     email: "hannah@example.com",
                     phoneNumber: nil
-            )
+            ),
+        token: "",
+        onLogout: {}
     )
 }

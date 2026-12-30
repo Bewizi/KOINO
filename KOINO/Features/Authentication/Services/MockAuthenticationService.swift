@@ -79,4 +79,22 @@ struct AuthenticatedService {
         return response
         
     }
+    
+    func resendVerificationCode(token: String) async throws {
+        let _:ResendVerificationResponse =  try await Server.shared.request(
+            path: "/api/email/verification-notification",
+            method: "POST",
+            body: EmptyRequest(),
+            token: token
+        )
+    }
+    
+    func logOut(token: String) async throws{
+        let _: EmptyResponse = try await Server.shared.request(
+            path: "/api/logout",
+            method: "POST",
+            body: EmptyRequest(),
+            token: token
+        )
+    }
 }
